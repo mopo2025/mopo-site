@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
@@ -30,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- ✅ 共通 CSS -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261113-resort-titles">
 
 <style id="teine-page-style">
 :root{--teine-ink:#142c2c;--teine-muted:#536967;--teine-green:#1e6257;--teine-line:#dce6e2;--teine-cream:#f7f8f5}
@@ -232,6 +233,101 @@ body,main{background:#edf0ef}
  #sotorent .teine-mobile-price-card dd{margin:5px 0 0;line-height:1.4}
 }
 </style>
+<style id="sotorent-shuttle-style">
+
+/* Visible shuttle schedule, separate from the rental-price disclosure. */
+#sotorent .sotorent-shuttle{margin:26px 0;padding:24px;border:1px solid #e2e9e4;border-radius:14px;background:#f9faf7;color:#172b34}
+#sotorent .sotorent-shuttle h4{margin:0 0 16px;font-size:18px;line-height:1.5;color:#172b34}
+#sotorent .sotorent-shuttle p{font-size:15px;line-height:1.8;margin:0 0 14px;color:#52616a}
+#sotorent .sotorent-shuttle .shuttle-season{font-size:14px}
+#sotorent .sotorent-shuttle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
+#sotorent .sotorent-shuttle-leg{min-width:0;border-top:1px solid #e2e9e4;padding-top:18px}
+#sotorent .sotorent-shuttle-times{display:flex;flex-wrap:wrap;gap:10px 18px;list-style:none;padding:0;margin:0 0 18px}
+#sotorent .sotorent-shuttle-times li{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:#172b34;font-variant-numeric:tabular-nums}
+#sotorent .sotorent-shuttle dl{margin:0;font-size:15px;line-height:1.8}
+#sotorent .sotorent-shuttle dt{font-weight:600;color:#172b34;margin-top:14px}
+#sotorent .sotorent-shuttle dd{margin:4px 0 0;color:#52616a}
+#sotorent .sotorent-shuttle a{color:#1b6555;text-decoration:underline;text-underline-offset:4px}
+#sotorent .sotorent-shuttle a:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#sotorent .sotorent-shuttle-source{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.8}
+@media(max-width:760px){#sotorent .sotorent-shuttle-grid{grid-template-columns:1fr}#sotorent .sotorent-shuttle{padding:22px 18px}}
+#sotorent .sotorent-shuttle-rules{margin:20px 0 8px;padding-top:16px;border-top:1px solid #e2e9e4;font-size:14px;line-height:1.8;color:#52616a}
+#sotorent .sotorent-shuttle-rules ul{padding-left:20px;margin:8px 0}
+#sotorent .sotorent-shuttle .sotorent-shuttle-rules li,#sotorent .sotorent-shuttle .sotorent-shuttle-rules p{font-size:14px;line-height:1.8;margin:4px 0;color:#52616a}
+#sotorent .sotorent-shuttle>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:700;line-height:1.45}
+#sotorent .sotorent-shuttle[open]>summary{margin-bottom:16px}
+#sotorent .sotorent-shuttle-rules>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:600;line-height:1.8}
+#sotorent .sotorent-shuttle summary::-webkit-details-marker{display:none}
+#sotorent .sotorent-shuttle>summary::after,#sotorent .sotorent-shuttle-rules>summary::after{content:"＋";flex-shrink:0}
+#sotorent .sotorent-shuttle[open]>summary::after,#sotorent .sotorent-shuttle-rules[open]>summary::after{content:"－"}
+#sotorent .sotorent-shuttle summary:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+</style>
+<style id="official-rental-style">
+
+/* Official resort prices: tables on desktop, readable item cards on mobile. */
+#rental .official-price-group{margin:26px 0}
+#rental .official-price-group h3{margin:0 0 14px;font-size:18px;line-height:1.6;color:#172b34}
+#rental .official-price-scroll{max-width:100%;overflow-x:auto;border:1px solid #e2e9e4;border-radius:8px;scrollbar-width:thin}
+#rental .official-price-scroll:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#rental .official-price-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.7;color:#52616a}
+#rental .official-price-table caption{text-align:left;padding:12px;background:#f9faf7;font-size:14px;font-weight:600;color:#172b34}
+#rental .official-price-table th,#rental .official-price-table td{padding:11px 12px;border-top:1px solid #e2e9e4;text-align:left;vertical-align:middle}
+#rental .official-price-table thead th{background:#edf3ef;color:#183b37;font-weight:600}
+#rental .official-price-table tbody th{font-weight:500;color:#28413e;min-width:160px}
+#rental .official-price-table td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#rental .official-rental-note{font-size:14px;line-height:1.8;color:#60736f;margin:14px 0}
+#rental .official-price-cards{display:none}
+@media(max-width:640px){
+ #rental .official-price-scroll{display:none}
+ #rental .official-price-cards{display:grid;gap:12px}
+ #rental .official-price-card{min-width:0;padding:14px 12px;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ #rental .official-price-card h4{margin:0 0 12px;color:#28413e;font-size:14px;line-height:1.65;font-weight:600}
+ #rental .official-price-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding-top:10px;border-top:1px solid #e7eeea}
+ #rental .official-price-card dt{font-size:12px;line-height:1.6;color:#60736f}
+ #rental .official-price-card dd{margin:5px 0 0;font-size:14px;line-height:1.8;font-weight:600;color:#1b6555;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+}
+</style>
+<style id="mobile-rental-menu-style">
+/* Progressive mobile menus: original tables/cards remain as the no-script fallback. */
+.mobile-rental-menu{display:none}
+@media(max-width:640px){
+ :is(#rental,#sotorent) .mobile-rental-source{display:none!important}
+ :is(#rental,#sotorent) .mobile-rental-menu{display:block;margin:20px 0 24px;padding:0;background:transparent;border:0;border-radius:0;min-width:0}
+ :is(#rental,#sotorent) .mobile-rental-menu>h3{font-size:18px!important;line-height:1.5;margin:0 0 18px!important;color:#183b37}
+ :is(#rental,#sotorent) .rental-menu-field{margin-bottom:16px;min-width:0}
+ :is(#rental,#sotorent) .rental-menu-field label{display:block;margin-bottom:8px;font-size:16px;font-weight:600;line-height:1.6;color:#28413e}
+ :is(#rental,#sotorent) .rental-menu-field select{display:block;width:100%;max-width:100%;min-height:52px;padding:12px 36px 12px 12px;border:1px solid #a9c4bc;border-radius:8px;background:#fff;color:#183b37;font:inherit;font-size:17px;line-height:1.6;text-overflow:ellipsis}
+ :is(#rental,#sotorent) .rental-menu-field select:focus-visible{outline:2px solid #1b6555;outline-offset:3px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .official-price-card,
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .teine-mobile-price-card{display:block;margin:20px 0 0;padding:18px 14px;min-width:0;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4{font-size:18px;line-height:1.65;margin:0 0 16px;font-weight:600;color:#183b37;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4 small{display:block;margin-top:6px;font-size:14px;line-height:1.6;font-weight:400;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;border:0;width:100%}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;min-width:0;padding:14px 0;text-align:left;border:0;border-top:1px solid #e7eeea}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dt{font-size:15px;line-height:1.7;margin:0;padding-top:3px;color:#52616a;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dd{margin:0;text-align:right;line-height:1.4;white-space:normal;color:#1b6555}
+ :is(#rental,#sotorent) .rental-price-main{display:block;font-size:24px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ :is(#rental,#sotorent) .rental-price-peak{display:block;margin-top:6px;font-size:16px;font-weight:500;line-height:1.6;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-menu-hint{font-size:15px;line-height:1.8;margin:16px 0 0;color:#52616a}
+}
+</style>
+<style>
+#jr-times{margin-top:16px;color:#174d43;border:1px solid #c7dbd1;border-radius:12px;overflow:hidden}
+#jr-times summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6f2;cursor:pointer;padding:14px;font-size:15px;font-weight:700;list-style:none}
+#jr-times summary::-webkit-details-marker{display:none}
+#jr-times summary:after{content:'＋';font-size:18px}
+#jr-times[open] summary:after{content:'−'}
+#jr-times .jr-body{padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);font-size:14px}
+#jr-times label{display:grid;gap:5px;font-weight:600;min-width:0}
+#jr-times input,#jr-times select{box-sizing:border-box;min-width:0;width:100%;height:44px;border:1px solid #abc7bb;border-radius:8px;padding:0 8px;color:#164e41;background:white;font-size:16px}
+#jr-times .jr-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#jr-times table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+#jr-times th,#jr-times td{padding:8px 2px;text-align:center;border-bottom:1px solid #e2ece7}
+#jr-times th{background:#195c50;color:white;font-size:13px;overflow-wrap:anywhere}
+#jr-times tr:nth-child(even){background:#f3f8f5}
+#jr-times a{color:#155b4e;text-decoration:underline}
+#jr-times small{font-size:13px;line-height:1.6}
+</style>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -248,13 +344,14 @@ body,main{background:#edf0ef}
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">スキー場紹介 <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="レッスンサブメニュー">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="ja_teine.html" aria-current="page">札幌手稲</a></li>
-          <li role="none"><a role="menuitem" href="ja_onze.html">小樽オーンズ</a></li>
-          <li role="none"><a role="menuitem" href="ja_kokusai.html">札幌国際</a></li>
-          <li role="none"><a role="menuitem" href="ja_asari.html">朝里川温泉</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="ja_teine.html" aria-current="page">札幌手稲</a></li>
+<li role="none"><a role="menuitem" href="ja_kokusai.html">札幌国際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="ja_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="ja_asari.html">朝里川</a></li>
+
+</ul>
       </li>
 
       <li class="has-dropdown" role="none">
@@ -297,10 +394,13 @@ body,main{background:#edf0ef}
 
           <div class="mob-subtitle">スキー場紹介</div>
           
-          <a href="ja_teine.html" role="menuitem" aria-current="page">札幌手稲</a>
-          <a href="ja_onze.html" role="menuitem">小樽オーンズ</a>
-          <a href="ja_kokusai.html" role="menuitem">札幌国際</a>
-          <a href="ja_asari.html" role="menuitem">朝里川温泉</a>
+          <div class="resort-region">札幌</div>
+<a role="menuitem" href="ja_teine.html" aria-current="page">札幌手稲</a>
+<a role="menuitem" href="ja_kokusai.html">札幌国際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="ja_onze.html">ONZE</a>
+<a role="menuitem" href="ja_asari.html">朝里川</a>
+
 
           <div class="mob-subtitle">特集記事</div>
           <a href="ja_safe.html" role="menuitem">ブログ記事</a>
@@ -317,20 +417,31 @@ body,main{background:#edf0ef}
 <!-- モバイル用オーバーレイ -->
 <div id="mobOverlay" aria-hidden="true" hidden></div>
 
-<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">SAPPORO TEINE · HOKKAIDO</span><h1>手稲スキー場</h1><p class="s-sub">雪山の魅力を、もっと身近に。</p><p class="s-hero-intro">札幌市西部に位置する手稲は、手稲山を中心とした自然と都市が調和する冬の行楽地です。市街地からわずかな距離にあり「札幌の裏庭」とも呼ばれています。</p><div class="teine-hero-more"><p>晴れた日には、ゲレンデ上部から札幌市街や石狩湾を一望することができ、その絶景も大きな魅力のひとつです。整備の行き届いた多彩なコースが揃っており、初心者からステップアップを目指す中級者、さらにはハイレベルな滑走を求める上級者まで、誰もが思い思いに楽しめます。</p><p>ファミリー向けのキッズパークもあり、子どもから大人まで、カップルや友人同士でも、それぞれに合った冬の楽しみを見つけることができます。</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="サッポロテイネのゲレンデ全景" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">コース</span>全15コース</div><div><span class="fact-label">エリア</span>オリンピア・ハイランド</div><div><span class="fact-label">アクセス</span>札幌から車で約40分</div><div><span class="fact-label">山頂</span>1,023 m</div></div></section>
+<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">TEINE · SAPPORO · HOKKAIDO</span><h1>手稲スキー場</h1><p class="s-sub">雪山の魅力を、もっと身近に。</p><p class="s-hero-intro">札幌市西部に位置する手稲は、手稲山を中心とした自然と都市が調和する冬の行楽地です。市街地からわずかな距離にあり「札幌の裏庭」とも呼ばれています。</p><div class="teine-hero-more"><p>晴れた日には、ゲレンデ上部から札幌市街や石狩湾を一望することができ、その絶景も大きな魅力のひとつです。整備の行き届いた多彩なコースが揃っており、初心者からステップアップを目指す中級者、さらにはハイレベルな滑走を求める上級者まで、誰もが思い思いに楽しめます。</p><p>ファミリー向けのキッズパークもあり、子どもから大人まで、カップルや友人同士でも、それぞれに合った冬の楽しみを見つけることができます。</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="サッポロテイネのゲレンデ全景" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">コース</span>全15コース</div><div><span class="fact-label">エリア</span>オリンピア・ハイランド</div><div><span class="fact-label">アクセス</span>札幌から車で約40分</div><div><span class="fact-label">山頂</span>1,023 m</div></div></section>
 <section class="s-wrap"><div class="s-layout"><div class="resort-toc-rail"><nav class="resort-toc s-toc" aria-label="Contents"><a href="#features">ゲレンデの特徴</a><a href="#public">公共交通機関</a><a href="#car">お車でお越しの方</a><a href="#rental">スキー場レンタル</a><a href="#sotorent">駅前レンタル</a><a href="#lesson">レッスン相談</a></nav></div><div>
 <article id="features" class="s-section"><h2>ゲレンデの特徴</h2><p>2エリアに全15コース。公式案内では初級35％、中級40％、上級25％、最長滑走距離は約6kmです。初心者や家族連れはオリンピア、急斜面に挑戦したい方はハイランドのコースを確認してください。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/course" target="_blank" rel="noopener noreferrer">公式コースマップを見る ↗</a><a href="https://sapporo-teine.com/snow/" target="_blank" rel="noopener noreferrer">スキー場公式サイト ↗</a></div></article>
-<article id="public" class="s-section"><h2>公共交通機関</h2><p>JR手稲駅で下車し、南口3番のりばからJR北海道バスに乗り換えます。前シーズンはオリンピアまで約16分、ハイランドまでさらに約12分でした。運行日・運賃・時刻表は出発前にご確認ください。</p><div class="teine-route-map"><div class="teine-route-title">札幌からJR＋バス</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>札幌駅</strong><small>JRで手稲駅へ</small></li><li><span class="teine-route-dot">2</span><strong>手稲駅</strong><small>南口へ</small></li><li><span class="teine-route-dot">3</span><strong>3番のりば</strong><small>JR北海道バス</small></li><li><span class="teine-route-dot">4</span><strong>サッポロテイネ</strong><small>オリンピア／ハイランド</small></li></ol></div><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">JRバス・スキー場アクセス ↗</a></div><p style="margin-top:18px">予約制のビッグランズ号は札幌市内の指定ホテルとスキー場を結びます。前シーズンは往復バスとリフト7時間券のセット、バスのみの券がありました。今季の詳細は公式情報をご確認ください。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">ビッグランズ号の案内 ↗</a></div></article>
+<article id="public" class="s-section"><h2>公共交通機関</h2><p>JR手稲駅南口3番のりばからJR北海道バスに乗車。オリンピアまで約15分、ハイランドまで直通で約25分です。</p><div class="teine-route-map"><div class="teine-route-title">札幌からJR＋バス</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>札幌駅</strong><small>JRで手稲駅へ</small></li><li><span class="teine-route-dot">2</span><strong>手稲駅</strong><small>南口へ</small></li><li><span class="teine-route-dot">3</span><strong>3番のりば</strong><small>JR北海道バス</small></li><li><span class="teine-route-dot">4</span><strong>サッポロテイネ</strong><small>オリンピア／ハイランド</small></li></ol></div><details id="jr-times" data-station="手稲駅南口" data-exception="19:15・20:10は運休">
+<summary>JRバス時刻表｜2026–27</summary>
+<div class="jr-body">
+<div class="jr-options">
+<label>乗車日<input type="date" min="2026-12-05" max="2027-03-28" value="2026-12-05"></label>
+<label>方面<select><option>スキー場行き</option><option>手稲駅行き</option></select></label>
+<label>スキー場の停留所<select><option>Olympia</option><option>Highland</option></select></label>
+</div>
+<output aria-live="polite"></output><table aria-label="JRバス時刻表｜2026–27"></table>
+<small>左が出発時刻、右が到着時刻です。片道大人1,000円、こども500円。天候やスキー場の営業状況により遅延・運休する場合があります。</small>
+<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf" target="_blank" rel="noopener noreferrer">公式時刻表 PDF ↗</a>
+</div></details><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">JRバス・スキー場アクセス ↗</a><a href="https://sapporo-teine.com/snow/plan/k-winter-pass/original" target="_blank" rel="noopener noreferrer">無料シャトルバス（KWP会員限定） ↗</a></div><p style="margin-top:18px">予約制のビッグランズ号は札幌市内の指定ホテルとスキー場を結びます。前シーズンは往復バスとリフト7時間券のセット、バスのみの券がありました。今季の詳細は公式情報をご確認ください。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">ビッグランズ号の案内 ↗</a></div></article>
 <article id="car" class="s-section"><h2>お車でお越しの方</h2><p>札幌中心部から約40分、手稲ICから約10分。駐車場は無料です。冬の道路状況により所要時間は変わります。オリンピアかハイランドか、目的地を選んでください。</p><div class="teine-drive-map"><div><strong>札幌中心部</strong><span>約40分</span></div><div><strong>手稲IC</strong><span>約10分</span></div><div><strong>駐車場</strong><span>無料</span></div></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sapporo%20Teine%20Ski%20Resort" target="_blank" rel="noopener noreferrer">Google マップでスキー場を見る ↗</a></div></article>
-<article id="rental" class="s-section"><h2>スキー場レンタル</h2><p>オリンピア・ハイランド両スキーセンターにレンタルがあります。以下は2026–27シーズンの公式料金例です。サイズを確認し、事前予約をおすすめします。</p><p><strong>1日料金例：スキー／ボードセットは大人 ¥9,200・子ども ¥7,600。ウェア付きは大人 ¥16,500・子ども ¥13,600。繁忙期料金は別です。</strong></p><details class="teine-rental"><summary>その他の料金・利用条件を見る</summary><p>交通・レンタル情報はシーズンごとに変わるため、最新の公式情報をご確認ください。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">スキー場公式レンタル料金 ↗</a></div></details></article>
-<article id="sotorent" class="s-section"><h2>駅前レンタル（スノーボード／スキー）</h2><p><strong>SOTORENT 手稲駅前店 — 2026–27 レンタル料金</strong></p><p>JR手稲駅から徒歩約3分。各項目に1・2・3日料金をまとめて表示しています。子ども料金は12歳以下です。小物の取扱いは店舗にご確認ください。料金は現在のページ掲載情報を基にしているため、予約前に店舗でご確認ください。</p><div class="teine-photo-grid" aria-label="SOTORENT 手稲駅前店の写真"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT 手稲駅前店の外観 — クリックして拡大"><img src="img/teine/sotorent1.jpg" alt="SOTORENT 手稲駅前店の外観" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="SOTORENT 店内のレンタルエリア — クリックして拡大"><img src="img/teine/sotorent2.jpg" alt="SOTORENT 店内のレンタルエリア" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT 店内のカウンターと休憩スペース — クリックして拡大"><img src="img/teine/sotorent3.jpg" alt="SOTORENT 店内のカウンターと休憩スペース" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="SOTORENT 店内のコーヒー — クリックして拡大"><img src="img/teine/sotorent4.jpg" alt="SOTORENT 店内のコーヒー" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">SOTORENT を Google マップで見る ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT 公式サイト ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">スキーセットは板とストック、ボードセットは板とビンディングを含みます。フルセットにはウェア上下・ヘルメット・ゴーグルも含まれます。</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">表が横に収まらない場合は、左右にスクロールして内容と料金をご確認ください。</span><span class="teine-mobile-hint">各用具の下に1・2・3日料金をまとめて表示しています。上下にスクロールして比較できます。</span></p><div class="teine-rental"><h3>Standard セット</h3><p class="teine-rental-hint">スノーボードかスキー（Snowboard / Ski）を選べます。いずれもブーツ付き。スキーにはストック、スノーボードにはビンディングが含まれます。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥7,800</dd></div><div><dt>2日</dt><dd>¥13,300</dd></div><div><dt>3日</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥6,800</dd></div><div><dt>2日</dt><dd>¥11,700</dd></div><div><dt>3日</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full セット<small class="teine-package-contents">（スノーボード／スキー、ストック〔スキーのみ〕、ブーツ、ジャケット、パンツ、ヘルメット、ゴーグル）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥13,000</dd></div><div><dt>2日</dt><dd>¥22,100</dd></div><div><dt>3日</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥9,800</dd></div><div><dt>2日</dt><dd>¥17,600</dd></div><div><dt>3日</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium セット</h3><p class="teine-rental-hint">スノーボードかスキー（Snowboard / Ski）を選べます。いずれもブーツ付き。スキーにはストック、スノーボードにはビンディングが含まれます。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥9,800</dd></div><div><dt>2日</dt><dd>¥17,600</dd></div><div><dt>3日</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥7,800</dd></div><div><dt>2日</dt><dd>¥13,300</dd></div><div><dt>3日</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full セット<small class="teine-package-contents">（スノーボード／スキー、ストック〔スキーのみ〕、ブーツ、ジャケット、パンツ、ヘルメット、ゴーグル）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥15,000</dd></div><div><dt>2日</dt><dd>¥25,500</dd></div><div><dt>3日</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥11,000</dd></div><div><dt>2日</dt><dd>¥19,800</dd></div><div><dt>3日</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>ブーツ・ウェア・小物 · 1日</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th>区分／内容</th><th>1日</th><th>2日</th><th>3日</th></tr></thead><tbody><tr><td>大人用ブーツ<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>大人用ジャケット／パンツ（単品）<br><small lang="en">Adult · JACKET OR PANTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>大人用ヘルメット<br><small lang="en">Adult · HELMET</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用ゴーグル<br><small lang="en">Adult · GOGGLES</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用プロテクターセット<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用ヒッププロテクター<br><small lang="en">Adult · HIP PROTECTORS</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>大人用 Turtle ヒッププロテクター<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ブーツ<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ジャケット／パンツ（単品）<br><small lang="en">Kids · JACKET OR PANTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ヘルメット<br><small lang="en">Kids · HELMET</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>子ども用ゴーグル<br><small lang="en">Kids · GOGGLES</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人用ブーツ<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥3,000</dd></div><div><dt>2日</dt><dd>¥5,400</dd></div><div><dt>3日</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ジャケット／パンツ（単品）<br><small lang="en">Adult · JACKET OR PANTS</small></h4><dl><div><dt>1日</dt><dd>¥3,000</dd></div><div><dt>2日</dt><dd>¥5,400</dd></div><div><dt>3日</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ヘルメット<br><small lang="en">Adult · HELMET</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ゴーグル<br><small lang="en">Adult · GOGGLES</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用プロテクターセット<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ヒッププロテクター<br><small lang="en">Adult · HIP PROTECTORS</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用 Turtle ヒッププロテクター<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ブーツ<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ジャケット／パンツ（単品）<br><small lang="en">Kids · JACKET OR PANTS</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ヘルメット<br><small lang="en">Kids · HELMET</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ゴーグル<br><small lang="en">Kids · GOGGLES</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div></div></details></article>
+<article id="rental" class="s-section"><h2>スキー場レンタル</h2><p>レンタルはオリンピア・ハイランドの両スキーセンターにあります。以下は公式2026–2027シーズンの料金です。サイズや在庫は予約前にご確認ください。</p><p><strong>1日セット：一般 ¥9,200（繁忙期 ¥10,500）、子ども ¥7,600（繁忙期 ¥8,900）。セット＋ウェア上下：一般 ¥16,500（繁忙期 ¥18,900）、子ども ¥13,600（繁忙期 ¥16,000）。</strong></p><details class="teine-rental official-rental-details"><summary>公式レンタル料金一覧・利用条件を見る</summary><p class="official-rental-note">税込価格です。（ ）内はハイシーズン料金で、適用期間は2026/12/26〜2027/1/3。一般は13歳以上、子どもは12歳以下です。</p><section class="official-price-group"><h3>スキー・スノーボード用品</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="スキー・スノーボード用品"><table class="official-price-table"><caption>スキー・スノーボード用品 · 2026–2027</caption><thead><tr><th scope="col">レンタル内容</th><th scope="col">日数・時間帯</th><th scope="col">一般（13歳以上）</th><th scope="col">子ども（12歳以下）</th></tr></thead><tbody><tr><th scope="row">スキー／スノーボードセット</th><td>1日</td><td>¥9,200（¥10,500）</td><td>¥7,600（¥8,900）</td></tr><tr><th scope="row">スキー／スノーボードセット</th><td>2日</td><td>¥17,400（¥20,000）</td><td>¥14,200（¥16,800）</td></tr><tr><th scope="row">スキー／スノーボードセット</th><td>3日</td><td>¥25,600（¥29,500）</td><td>¥20,800（¥24,700）</td></tr><tr><th scope="row">スキー／スノーボードセット</th><td>道民割・1日</td><td>¥6,100</td><td>¥4,800</td></tr><tr><th scope="row">スキー／スノーボードセット</th><td>ナイター</td><td>¥6,200（¥7,000）</td><td>¥4,800（¥5,700）</td></tr><tr><th scope="row">セット＋ウェア上下</th><td>1日</td><td>¥16,500（¥18,900）</td><td>¥13,600（¥16,000）</td></tr><tr><th scope="row">スキー／スノーボードのみ</th><td>1日</td><td>¥6,300（¥7,100）</td><td>¥4,900（¥5,700）</td></tr><tr><th scope="row">スキー／スノーボードのみ</th><td>ナイター</td><td>¥4,200（¥4,800）</td><td>¥3,300（¥3,900）</td></tr><tr><th scope="row">ブーツのみ</th><td>1日</td><td>¥4,400（¥5,000）</td><td>¥3,600（¥4,200）</td></tr><tr><th scope="row">ブーツのみ</th><td>ナイター</td><td>¥3,100（¥3,700）</td><td>¥2,500（¥3,100）</td></tr><tr><th scope="row">ポール</th><td>1日</td><td>¥1,700</td><td>¥1,500</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>スキー／スノーボードセット · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥9,200（¥10,500）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥7,600（¥8,900）</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードセット · 2日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥17,400（¥20,000）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥14,200（¥16,800）</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードセット · 3日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥25,600（¥29,500）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥20,800（¥24,700）</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードセット · 道民割・1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥6,100</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥4,800</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードセット · ナイター</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥6,200（¥7,000）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥4,800（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>セット＋ウェア上下 · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥16,500（¥18,900）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥13,600（¥16,000）</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードのみ · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥6,300（¥7,100）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥4,900（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>スキー／スノーボードのみ · ナイター</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥4,200（¥4,800）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥3,300（¥3,900）</dd></div></dl></div><div class="official-price-card"><h4>ブーツのみ · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥3,600（¥4,200）</dd></div></dl></div><div class="official-price-card"><h4>ブーツのみ · ナイター</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥3,100（¥3,700）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥2,500（¥3,100）</dd></div></dl></div><div class="official-price-card"><h4>ポール · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥1,700</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥1,500</dd></div></dl></div></div></section><section class="official-price-group"><h3>ウェア上下</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="ウェア上下"><table class="official-price-table"><caption>ウェア上下 · 2026–2027</caption><thead><tr><th scope="col">レンタル内容</th><th scope="col">日数・時間帯</th><th scope="col">一般（13歳以上）</th><th scope="col">子ども（12歳以下）</th></tr></thead><tbody><tr><th scope="row">ウェア上下</th><td>1日</td><td>¥7,300（¥8,400）</td><td>¥6,000（¥7,100）</td></tr><tr><th scope="row">ウェア上下</th><td>2日</td><td>¥13,600（¥15,800）</td><td>¥11,000（¥13,200）</td></tr><tr><th scope="row">ウェア上下</th><td>3日</td><td>¥19,900（¥23,200）</td><td>¥16,000（¥19,300）</td></tr><tr><th scope="row">ウェア上下</th><td>ナイター</td><td>¥4,400（¥5,000）</td><td>¥3,700（¥4,300）</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>ウェア上下 · 1日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥7,300（¥8,400）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥6,000（¥7,100）</dd></div></dl></div><div class="official-price-card"><h4>ウェア上下 · 2日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥13,600（¥15,800）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥11,000（¥13,200）</dd></div></dl></div><div class="official-price-card"><h4>ウェア上下 · 3日</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥19,900（¥23,200）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥16,000（¥19,300）</dd></div></dl></div><div class="official-price-card"><h4>ウェア上下 · ナイター</h4><dl><div><dt>一般（13歳以上）</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>子ども（12歳以下）</dt><dd>¥3,700（¥4,300）</dd></div></dl></div></div></section><section class="official-price-group"><h3>アクセサリー</h3><p class="official-rental-note">公式アクセサリー表は一般・子ども別の料金を設けていません。</p><div class="official-price-scroll" role="region" tabindex="0" aria-label="アクセサリー"><table class="official-price-table"><caption>アクセサリー · 2026–2027</caption><thead><tr><th scope="col">レンタル内容</th><th scope="col">日数・時間帯</th><th scope="col">通常料金</th><th scope="col">繁忙期</th></tr></thead><tbody><tr><th scope="row">帽子・ゴーグル・グローブ3点セット</th><td>1日</td><td>¥3,500</td><td>¥4,100</td></tr><tr><th scope="row">帽子／ゴーグル／グローブ単品</th><td>1日</td><td>¥1,700</td><td>¥2,000</td></tr><tr><th scope="row">ヘルメット</th><td>1日</td><td>¥3,300</td><td>¥3,900</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>帽子・ゴーグル・グローブ3点セット · 1日</h4><dl><div><dt>通常料金</dt><dd>¥3,500</dd></div><div><dt>繁忙期</dt><dd>¥4,100</dd></div></dl></div><div class="official-price-card"><h4>帽子／ゴーグル／グローブ単品 · 1日</h4><dl><div><dt>通常料金</dt><dd>¥1,700</dd></div><div><dt>繁忙期</dt><dd>¥2,000</dd></div></dl></div><div class="official-price-card"><h4>ヘルメット · 1日</h4><dl><div><dt>通常料金</dt><dd>¥3,300</dd></div><div><dt>繁忙期</dt><dd>¥3,900</dd></div></dl></div></div></section><p class="official-rental-note">スキーセットはスキー・ブーツ・ポール、スノーボードセットはボード・ブーツです。ウェア上下やウェア付きセットには、帽子・グローブ・ゴーグルなどの小物は含まれません。</p><p class="official-rental-note">道民割は北海道内に居住する方が対象で、身分証の提示が必要です。表には繁忙期の道民割が別記されていないため、適用条件は公式窓口でご確認ください。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">公式2026–2027レンタル料金を見る ↗</a></div></details></article>
+<article id="sotorent" class="s-section"><h2>駅前レンタル（スノーボード／スキー）</h2><p><strong>SOTORENT 手稲駅前店 — 2026–27 レンタル料金</strong></p><p>JR手稲駅から徒歩約3分。各項目に1・2・3日料金をまとめて表示しています。子ども料金は12歳以下です。小物の取扱いは店舗にご確認ください。料金は現在のページ掲載情報を基にしているため、予約前に店舗でご確認ください。</p><div class="teine-photo-grid" aria-label="SOTORENT 手稲駅前店の写真"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT 手稲駅前店の外観 — クリックして拡大"><img src="img/teine/sotorent1.jpg" alt="SOTORENT 手稲駅前店の外観" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="SOTORENT 店内のレンタルエリア — クリックして拡大"><img src="img/teine/sotorent2.jpg" alt="SOTORENT 店内のレンタルエリア" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT 店内のカウンターと休憩スペース — クリックして拡大"><img src="img/teine/sotorent3.jpg" alt="SOTORENT 店内のカウンターと休憩スペース" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="SOTORENT 店内のコーヒー — クリックして拡大"><img src="img/teine/sotorent4.jpg" alt="SOTORENT 店内のコーヒー" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">SOTORENT を Google マップで見る ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT 公式サイト ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">スキーセットは板とストック、ボードセットは板とビンディングを含みます。フルセットにはウェア上下・ヘルメット・ゴーグルも含まれます。</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">表が横に収まらない場合は、左右にスクロールして内容と料金をご確認ください。</span><span class="teine-mobile-hint">各用具の下に1・2・3日料金をまとめて表示しています。上下にスクロールして比較できます。</span></p><div class="teine-rental"><h3>Standard セット</h3><p class="teine-rental-hint">スノーボードかスキー（Snowboard / Ski）を選べます。いずれもブーツ付き。スキーにはストック、スノーボードにはビンディングが含まれます。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥7,800</dd></div><div><dt>2日</dt><dd>¥13,300</dd></div><div><dt>3日</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥6,800</dd></div><div><dt>2日</dt><dd>¥11,700</dd></div><div><dt>3日</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full セット<small class="teine-package-contents">（スノーボード／スキー、ストック〔スキーのみ〕、ブーツ、ジャケット、パンツ、ヘルメット、ゴーグル）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥13,000</dd></div><div><dt>2日</dt><dd>¥22,100</dd></div><div><dt>3日</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥9,800</dd></div><div><dt>2日</dt><dd>¥17,600</dd></div><div><dt>3日</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium セット</h3><p class="teine-rental-hint">スノーボードかスキー（Snowboard / Ski）を選べます。いずれもブーツ付き。スキーにはストック、スノーボードにはビンディングが含まれます。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥9,800</dd></div><div><dt>2日</dt><dd>¥17,600</dd></div><div><dt>3日</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · スノーボード／スキー、ブーツ付き（スキーはストック付き）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥7,800</dd></div><div><dt>2日</dt><dd>¥13,300</dd></div><div><dt>3日</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full セット<small class="teine-package-contents">（スノーボード／スキー、ストック〔スキーのみ〕、ブーツ、ジャケット、パンツ、ヘルメット、ゴーグル）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th scope="col">区分／内容</th><th scope="col">1日</th><th scope="col">2日</th><th scope="col">3日</th></tr></thead><tbody><tr><td>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人 · 用具・ウェア一式<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥15,000</dd></div><div><dt>2日</dt><dd>¥25,500</dd></div><div><dt>3日</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども · 用具・ウェア一式<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1日</dt><dd>¥11,000</dd></div><div><dt>2日</dt><dd>¥19,800</dd></div><div><dt>3日</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>ブーツ・ウェア・小物 · 1日</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="レンタル内容と料金、左右にスクロール可能"><table class="teine-price"><thead><tr><th>区分／内容</th><th>1日</th><th>2日</th><th>3日</th></tr></thead><tbody><tr><td>大人用ブーツ<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>大人用ジャケット／パンツ（単品）<br><small lang="en">Adult · JACKET OR PANTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>大人用ヘルメット<br><small lang="en">Adult · HELMET</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用ゴーグル<br><small lang="en">Adult · GOGGLES</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用プロテクターセット<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>大人用ヒッププロテクター<br><small lang="en">Adult · HIP PROTECTORS</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>大人用 Turtle ヒッププロテクター<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ブーツ<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ジャケット／パンツ（単品）<br><small lang="en">Kids · JACKET OR PANTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>子ども用ヘルメット<br><small lang="en">Kids · HELMET</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>子ども用ゴーグル<br><small lang="en">Kids · GOGGLES</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>大人用ブーツ<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥3,000</dd></div><div><dt>2日</dt><dd>¥5,400</dd></div><div><dt>3日</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ジャケット／パンツ（単品）<br><small lang="en">Adult · JACKET OR PANTS</small></h4><dl><div><dt>1日</dt><dd>¥3,000</dd></div><div><dt>2日</dt><dd>¥5,400</dd></div><div><dt>3日</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ヘルメット<br><small lang="en">Adult · HELMET</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ゴーグル<br><small lang="en">Adult · GOGGLES</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用プロテクターセット<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用ヒッププロテクター<br><small lang="en">Adult · HIP PROTECTORS</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>大人用 Turtle ヒッププロテクター<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ブーツ<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ジャケット／パンツ（単品）<br><small lang="en">Kids · JACKET OR PANTS</small></h4><dl><div><dt>1日</dt><dd>¥2,000</dd></div><div><dt>2日</dt><dd>¥3,600</dd></div><div><dt>3日</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ヘルメット<br><small lang="en">Kids · HELMET</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>子ども用ゴーグル<br><small lang="en">Kids · GOGGLES</small></h4><dl><div><dt>1日</dt><dd>¥1,500</dd></div><div><dt>2日</dt><dd>¥2,700</dd></div><div><dt>3日</dt><dd>¥3,800</dd></div></dl></div></div></details><details class="sotorent-shuttle"><summary id="sotorent-shuttle-title">SOTORENT無料送迎｜時刻・利用条件</summary><p class="shuttle-season">公式運行期間：2026年12月1日〜2027年3月末。</p><div class="sotorent-shuttle-grid"><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-out-title"><h4 id="sotorent-out-title">往路｜スキー場へ</h4><p>出発時刻</p><ul class="sotorent-shuttle-times"><li><time datetime="08:00">08:00</time></li><li><time datetime="09:00">09:00</time></li><li><time datetime="10:00">10:00</time></li><li><time datetime="11:00">11:00</time></li></ul><dl><dt>利用方法</dt><dd>先着順。事前予約はできません。</dd><dt>乗車場所</dt><dd><a href="https://en.soto.rent/shop/#access_station" target="_blank" rel="noopener noreferrer">SOTORENT 手稲駅前店 ↗</a></dd></dl></section><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-back-title"><h4 id="sotorent-back-title">復路｜スキー場から</h4><p>出発時刻</p><ul class="sotorent-shuttle-times"><li><time datetime="16:00">16:00</time></li><li><time datetime="17:00">17:00</time></li><li><time datetime="18:00">18:00</time></li></ul><dl><dt>利用方法</dt><dd>往路利用者のみ。往路の車内で復路を予約できます。</dd><dt>乗車場所</dt><dd>サッポロテイネ（オリンピアゾーン）</dd></dl></section></div><p>定刻または満席になり次第出発します。天候や道路状況により遅延・運休する場合があります。</p><details class="sotorent-shuttle-rules"><summary>利用条件</summary><ul><li>SOTORENT手稲駅前店でスキー・スノーボード用品をレンタルする方は、レンタル初日に限り1往復無料です。</li><li>複数日レンタルの場合も、利用できるのは初日のみです。</li><li>往路・復路は同じ日にご利用ください。</li><li>往路の事前予約はできません。先着順です。</li></ul><p>グループで利用する場合は、全員が上記の条件を満たす必要があります。</p></details><a class="sotorent-shuttle-source" href="https://en.soto.rent/free-shuttle-service/" target="_blank" rel="noopener noreferrer">SOTORENT公式送迎案内を見る ↗</a></details></article>
 <article id="lesson" class="s-section teine-cta"><h2>手稲でレッスンを受けませんか？</h2><p>MOPOでは手稲でのレッスンを手配できます。日程と料金は確認中で、オンライン予約フォームにはまだ掲載していません。希望日・人数・滑走経験をLINEまたはメールでお知らせください。空き状況、料金、集合方法をご案内します。</p><div class="teine-actions"><a href="mailto:support@moposki.com?subject=%E6%89%8B%E7%A8%B2%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=Preferred%20date%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%E6%9C%9F%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%9A%0AGroup%20size%20/%20%E4%BA%BA%E6%95%B8%20/%20%E4%BA%BA%E6%95%B0%EF%BC%9A%0ASki%20or%20snowboard%20/%20%E9%9B%99%E6%9D%BF%E6%88%96%E5%96%AE%E6%9D%BF%20/%20%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%EF%BC%9A%0AExperience%20/%20%E6%BB%91%E9%9B%AA%E7%B6%93%E9%A9%97%20/%20%E6%BB%91%E8%B5%B0%E7%B5%8C%E9%A8%93%EF%BC%9A" target="_blank" rel="noopener noreferrer">レッスンを予約する</a><a class="resort-price-link" href="ja_mopoindex.html#pricing">レッスン料金を見る</a><a href="https://lin.ee/l9ZY79L" target="_blank" rel="noopener noreferrer">LINEで相談</a><a href="mailto:support@moposki.com?subject=%E6%89%8B%E7%A8%B2%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=Preferred%20date%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%E6%9C%9F%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%9A%0AGroup%20size%20/%20%E4%BA%BA%E6%95%B8%20/%20%E4%BA%BA%E6%95%B0%EF%BC%9A%0ASki%20or%20snowboard%20/%20%E9%9B%99%E6%9D%BF%E6%88%96%E5%96%AE%E6%9D%BF%20/%20%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%EF%BC%9A%0AExperience%20/%20%E6%BB%91%E9%9B%AA%E7%B6%93%E9%A9%97%20/%20%E6%BB%91%E8%B5%B0%E7%B5%8C%E9%A8%93%EF%BC%9A" target="_blank" rel="noopener noreferrer">メールで問い合わせる</a></div><p class="teine-caption" style="margin-top:12px">希望日・人数・滑走経験をお知らせください。</p></article>
 <p class="teine-season">交通・レンタル情報はシーズンごとに変わるため、最新の公式情報をご確認ください。</p>
 </div></div></section></main>
 <dialog class="sotorent-lightbox" id="sotorentLightbox" aria-label="SOTORENT 写真の拡大表示"><button class="sotorent-lightbox-close" type="button" aria-label="拡大写真を閉じる">×</button><img id="sotorentLightboxImage" alt=""></dialog>
 
 <!-- Footer（原本設定を厳守） -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="サイトマップ">
     <div class="container">
       <div class="cols">
@@ -344,12 +455,14 @@ body,main{background:#edf0ef}
         <div>
           <h4>スキー場紹介</h4>
           <ul>
-            
-            <li><a href="ja_teine.html" aria-current="page">札幌手稲</a></li>
-            <li><a href="ja_onze.html">小樽オーンズ</a></li>
-            <li><a href="ja_kokusai.html">札幌国際</a></li>
-            <li><a href="ja_asari.html">朝里川温泉</a></li>
-          </ul>
+
+<li><a href="ja_teine.html" aria-current="page">札幌手稲</a></li>
+<li><a href="ja_kokusai.html">札幌国際</a></li>
+
+<li><a href="ja_onze.html">ONZE</a></li>
+<li><a href="ja_asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>特集記事</h4>
@@ -504,5 +617,141 @@ html, body { overflow-x: clip; }
 })();
 </script>
 
+<script id="mobile-rental-menu-script">
+(() => {
+  const lang = (document.documentElement.lang || '').toLowerCase();
+  const words = lang.startsWith('ja') ? {
+    title:'レンタル料金を選ぶ',category:'用品・セット',item:'プラン・対象',peak:'繁忙期',hint:'メニューで用品とプランを選ぶと、料金を大きく表示します。'
+  } : lang.startsWith('en') ? {
+    title:'Choose your rental',category:'Equipment / package',item:'Plan / age group',peak:'Peak',hint:'Choose equipment and a plan from the menus to see larger, easy-to-read prices.'
+  } : {
+    title:'選擇租借項目',category:'用品／套裝類別',item:'方案／適用對象',peak:'旺季',hint:'從選單選擇用品與方案，即可查看放大的租借價格。'
+  };
+  const textOf = node => {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('small').forEach(node => node.remove());
+    return copy.textContent.replace(/\s+/g,' ').trim();
+  };
+  function enhance(root, groups, prefix) {
+    if (!root || !groups.length || root.querySelector('.mobile-rental-menu')) return;
+    const menu = document.createElement('div');
+    menu.className = 'mobile-rental-menu';
+    const title = document.createElement('h3');
+    title.textContent = words.title;
+    menu.append(title);
+    function selectField(labelText, id) {
+      const field = document.createElement('div');
+      field.className = 'rental-menu-field';
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = labelText;
+      const select = document.createElement('select');
+      select.id = id;
+      field.append(label, select);
+      menu.append(field);
+      return select;
+    }
+    const category = selectField(words.category, prefix + '-category');
+    const item = selectField(words.item, prefix + '-item');
+    const preview = document.createElement('div');
+    preview.className = 'rental-preview';
+    preview.setAttribute('aria-live','polite');
+    preview.setAttribute('aria-atomic','true');
+    menu.append(preview);
+    groups.forEach((group,index) => category.add(new Option(group.label,String(index))));
+    function showPrice() {
+      const group = groups[Number(category.value)];
+      const source = group.cards[Number(item.value)];
+      if (!source) return;
+      const card = source.cloneNode(true);
+      card.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      card.querySelectorAll('dd').forEach(dd => {
+        const match = dd.textContent.trim().match(/^(¥[\d,]+)[（(](¥[\d,]+)[）)]$/);
+        const amount = document.createElement('strong');
+        amount.className = 'rental-price-main';
+        amount.textContent = match ? match[1] : dd.textContent.trim();
+        dd.replaceChildren(amount);
+        if (match) {
+          const peak = document.createElement('span');
+          peak.className = 'rental-price-peak';
+          peak.textContent = words.peak + ' ' + match[2];
+          dd.append(peak);
+        }
+      });
+      preview.replaceChildren(card);
+      if (group.hint) {
+        const hint = document.createElement('p');
+        hint.className = 'rental-menu-hint';
+        hint.textContent = group.hint;
+        preview.prepend(hint);
+      }
+    }
+    function showItems() {
+      const group = groups[Number(category.value)];
+      item.replaceChildren();
+      group.cards.forEach((card,index) => item.add(new Option(textOf(card.querySelector('h4')),String(index))));
+      item.value = '0';
+      showPrice();
+    }
+    category.addEventListener('change',showItems);
+    item.addEventListener('change',showPrice);
+    category.value = '0';
+    showItems();
+    groups[0].source.before(menu);
+    groups.forEach(group => group.source.classList.add('mobile-rental-source'));
+    root.querySelectorAll('.teine-mobile-hint').forEach(node => node.textContent = words.hint);
+  }
+  const official = document.querySelector('#rental .official-rental-details');
+  const officialGroups = official ? [...official.querySelectorAll('.official-price-group')].map(source => ({
+    source, label:textOf(source.querySelector('h3')),
+    cards:[...source.querySelectorAll('.official-price-card')],
+    hint:source.querySelector('.official-rental-note')?.textContent.trim() || ''
+  })).filter(group => group.cards.length) : [];
+  enhance(official, officialGroups, 'resort-rental');
+  const station = document.querySelector('#sotorent');
+  const stationGroups = station ? [...station.querySelectorAll('.teine-mobile-prices')].map(list => {
+    const source = list.closest('.teine-rental');
+    return {
+      source, label:textOf(source.querySelector(':scope > h3, :scope > summary')),
+      cards:[...list.querySelectorAll('.teine-mobile-price-card')],
+      hint:source.querySelector('.teine-rental-hint')?.textContent.trim() || ''
+    };
+  }).filter(group => group.source && group.cards.length) : [];
+  enhance(station, stationGroups, 'station-rental');
+})();
+</script>
+<script>
+(() => {
+ const root=document.getElementById('jr-times');
+ const [date,direction,stop]=root.querySelectorAll('input,select');
+ const result=root.querySelector('output'), table=root.querySelector('table');
+ const calendar='CCCCCCCAABBBBBAAAAAAAAAAAAAAAAAAAAAAAABBBBAABBBBBAABBBBBAABBBBBAABBBABAABBBBBAABABBBAABBBBBBBBBBBBBBCCCCCCCCCCCCCC';
+ // Each service has three rows in travel order. Null means the bus skips Highland.
+ const schedules=[[["08:15","08:35","08:55","09:15","09:35","09:55","10:20","10:50","11:20","11:50","12:30","14:25","15:20"],["08:30","08:50","09:10","09:30","09:50","10:10","10:35","11:05","11:35","12:05","12:45","14:40","15:35"],["08:40",null,"09:20","09:40",null,"10:20","10:45","11:15",null,"12:15","12:55",null,null]],[["08:15","08:35","09:15","09:35","10:20","11:20","12:30","14:25","15:20"],["08:30","08:50","09:30","09:50","10:35","11:35","12:45","14:40","15:35"],["08:40",null,"09:40",null,"10:45",null,"12:55",null,null]],[["08:15","09:35","10:20","12:30","15:20"],["08:30","09:50","10:35","12:45","15:35"],["08:40",null,"10:45","12:55",null]],[["13:05","14:40","15:05",null,"16:00",null,"16:30",null,null,null,null,null,null],["13:15","14:50","15:15","15:45","16:10","16:25","16:40","16:55","17:20","17:45","18:25","19:15","20:10"],["13:30","15:05","15:30","16:00","16:25","16:40","16:55","17:10","17:35","18:00","18:40","19:30","20:25"]],[["13:05","15:05",null,"16:00","16:30",null,null,null,null],["13:15","15:15","15:45","16:10","16:40","16:55","17:20","18:25","20:10"],["13:30","15:30","16:00","16:25","16:55","17:10","17:35","18:40","20:25"]],[["13:05",null,"16:30",null,null],["13:15","15:45","16:40","17:20","20:10"],["13:30","16:00","16:55","17:35","20:25"]]];
+ const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ if(today>=date.min && today<=date.max) date.value=today;
+ function render(){
+   const key=calendar[(date.valueAsNumber-Date.parse(date.min))/86400000];
+   table.hidden=!key;
+   if(!key){result.textContent=date.min+' – '+date.max;table.innerHTML='';return}
+   const back=direction.selectedIndex===1, high=stop.selectedIndex===1;
+   const [first,middle,last]=schedules['ABC'.indexOf(key)+(back?3:0)];
+   const start=back&&!high?middle:first, end=!back&&!high?middle:last;
+   const special=date.value==='2026-12-31'&&back;
+   result.textContent=date.value+' · '+key+(special?' · '+root.dataset.exception:'');
+   const station=root.dataset.station,resort=stop.value;
+   let rows='';
+   start.forEach((time,i)=>{
+     if(!time||!end[i]||(special&&middle[i]>='19:15'))return;
+     rows+='<tr><td>'+time+'</td><td>'+end[i]+'</td></tr>';
+   });
+   table.innerHTML='<thead><tr><th scope="col">'+(back?resort:station)+'</th><th scope="col">'+(back?station:resort)+'</th></tr></thead><tbody>'+rows+'</tbody>';
+ }
+ root.addEventListener('change',render);
+ date.addEventListener('input',render);
+ render();
+})();
+</script>
 </body>
 </html>

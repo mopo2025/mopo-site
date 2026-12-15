@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -30,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- ✅ Shared CSS -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261113-resort-titles">
 
 <style id="teine-page-style">
 :root{--teine-ink:#142c2c;--teine-muted:#536967;--teine-green:#1e6257;--teine-line:#dce6e2;--teine-cream:#f7f8f5}
@@ -232,6 +233,101 @@ body,main{background:#edf0ef}
  #sotorent .teine-mobile-price-card dd{margin:5px 0 0;line-height:1.4}
 }
 </style>
+<style id="sotorent-shuttle-style">
+
+/* Visible shuttle schedule, separate from the rental-price disclosure. */
+#sotorent .sotorent-shuttle{margin:26px 0;padding:24px;border:1px solid #e2e9e4;border-radius:14px;background:#f9faf7;color:#172b34}
+#sotorent .sotorent-shuttle h4{margin:0 0 16px;font-size:18px;line-height:1.5;color:#172b34}
+#sotorent .sotorent-shuttle p{font-size:15px;line-height:1.8;margin:0 0 14px;color:#52616a}
+#sotorent .sotorent-shuttle .shuttle-season{font-size:14px}
+#sotorent .sotorent-shuttle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
+#sotorent .sotorent-shuttle-leg{min-width:0;border-top:1px solid #e2e9e4;padding-top:18px}
+#sotorent .sotorent-shuttle-times{display:flex;flex-wrap:wrap;gap:10px 18px;list-style:none;padding:0;margin:0 0 18px}
+#sotorent .sotorent-shuttle-times li{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:#172b34;font-variant-numeric:tabular-nums}
+#sotorent .sotorent-shuttle dl{margin:0;font-size:15px;line-height:1.8}
+#sotorent .sotorent-shuttle dt{font-weight:600;color:#172b34;margin-top:14px}
+#sotorent .sotorent-shuttle dd{margin:4px 0 0;color:#52616a}
+#sotorent .sotorent-shuttle a{color:#1b6555;text-decoration:underline;text-underline-offset:4px}
+#sotorent .sotorent-shuttle a:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#sotorent .sotorent-shuttle-source{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.8}
+@media(max-width:760px){#sotorent .sotorent-shuttle-grid{grid-template-columns:1fr}#sotorent .sotorent-shuttle{padding:22px 18px}}
+#sotorent .sotorent-shuttle-rules{margin:20px 0 8px;padding-top:16px;border-top:1px solid #e2e9e4;font-size:14px;line-height:1.8;color:#52616a}
+#sotorent .sotorent-shuttle-rules ul{padding-left:20px;margin:8px 0}
+#sotorent .sotorent-shuttle .sotorent-shuttle-rules li,#sotorent .sotorent-shuttle .sotorent-shuttle-rules p{font-size:14px;line-height:1.8;margin:4px 0;color:#52616a}
+#sotorent .sotorent-shuttle>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:700;line-height:1.45}
+#sotorent .sotorent-shuttle[open]>summary{margin-bottom:16px}
+#sotorent .sotorent-shuttle-rules>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:600;line-height:1.8}
+#sotorent .sotorent-shuttle summary::-webkit-details-marker{display:none}
+#sotorent .sotorent-shuttle>summary::after,#sotorent .sotorent-shuttle-rules>summary::after{content:"＋";flex-shrink:0}
+#sotorent .sotorent-shuttle[open]>summary::after,#sotorent .sotorent-shuttle-rules[open]>summary::after{content:"－"}
+#sotorent .sotorent-shuttle summary:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+</style>
+<style id="official-rental-style">
+
+/* Official resort prices: tables on desktop, readable item cards on mobile. */
+#rental .official-price-group{margin:26px 0}
+#rental .official-price-group h3{margin:0 0 14px;font-size:18px;line-height:1.6;color:#172b34}
+#rental .official-price-scroll{max-width:100%;overflow-x:auto;border:1px solid #e2e9e4;border-radius:8px;scrollbar-width:thin}
+#rental .official-price-scroll:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#rental .official-price-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.7;color:#52616a}
+#rental .official-price-table caption{text-align:left;padding:12px;background:#f9faf7;font-size:14px;font-weight:600;color:#172b34}
+#rental .official-price-table th,#rental .official-price-table td{padding:11px 12px;border-top:1px solid #e2e9e4;text-align:left;vertical-align:middle}
+#rental .official-price-table thead th{background:#edf3ef;color:#183b37;font-weight:600}
+#rental .official-price-table tbody th{font-weight:500;color:#28413e;min-width:160px}
+#rental .official-price-table td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#rental .official-rental-note{font-size:14px;line-height:1.8;color:#60736f;margin:14px 0}
+#rental .official-price-cards{display:none}
+@media(max-width:640px){
+ #rental .official-price-scroll{display:none}
+ #rental .official-price-cards{display:grid;gap:12px}
+ #rental .official-price-card{min-width:0;padding:14px 12px;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ #rental .official-price-card h4{margin:0 0 12px;color:#28413e;font-size:14px;line-height:1.65;font-weight:600}
+ #rental .official-price-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding-top:10px;border-top:1px solid #e7eeea}
+ #rental .official-price-card dt{font-size:12px;line-height:1.6;color:#60736f}
+ #rental .official-price-card dd{margin:5px 0 0;font-size:14px;line-height:1.8;font-weight:600;color:#1b6555;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+}
+</style>
+<style id="mobile-rental-menu-style">
+/* Progressive mobile menus: original tables/cards remain as the no-script fallback. */
+.mobile-rental-menu{display:none}
+@media(max-width:640px){
+ :is(#rental,#sotorent) .mobile-rental-source{display:none!important}
+ :is(#rental,#sotorent) .mobile-rental-menu{display:block;margin:20px 0 24px;padding:0;background:transparent;border:0;border-radius:0;min-width:0}
+ :is(#rental,#sotorent) .mobile-rental-menu>h3{font-size:18px!important;line-height:1.5;margin:0 0 18px!important;color:#183b37}
+ :is(#rental,#sotorent) .rental-menu-field{margin-bottom:16px;min-width:0}
+ :is(#rental,#sotorent) .rental-menu-field label{display:block;margin-bottom:8px;font-size:16px;font-weight:600;line-height:1.6;color:#28413e}
+ :is(#rental,#sotorent) .rental-menu-field select{display:block;width:100%;max-width:100%;min-height:52px;padding:12px 36px 12px 12px;border:1px solid #a9c4bc;border-radius:8px;background:#fff;color:#183b37;font:inherit;font-size:17px;line-height:1.6;text-overflow:ellipsis}
+ :is(#rental,#sotorent) .rental-menu-field select:focus-visible{outline:2px solid #1b6555;outline-offset:3px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .official-price-card,
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .teine-mobile-price-card{display:block;margin:20px 0 0;padding:18px 14px;min-width:0;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4{font-size:18px;line-height:1.65;margin:0 0 16px;font-weight:600;color:#183b37;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4 small{display:block;margin-top:6px;font-size:14px;line-height:1.6;font-weight:400;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;border:0;width:100%}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;min-width:0;padding:14px 0;text-align:left;border:0;border-top:1px solid #e7eeea}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dt{font-size:15px;line-height:1.7;margin:0;padding-top:3px;color:#52616a;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dd{margin:0;text-align:right;line-height:1.4;white-space:normal;color:#1b6555}
+ :is(#rental,#sotorent) .rental-price-main{display:block;font-size:24px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ :is(#rental,#sotorent) .rental-price-peak{display:block;margin-top:6px;font-size:16px;font-weight:500;line-height:1.6;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-menu-hint{font-size:15px;line-height:1.8;margin:16px 0 0;color:#52616a}
+}
+</style>
+<style>
+#jr-times{margin-top:16px;color:#174d43;border:1px solid #c7dbd1;border-radius:12px;overflow:hidden}
+#jr-times summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6f2;cursor:pointer;padding:14px;font-size:15px;font-weight:700;list-style:none}
+#jr-times summary::-webkit-details-marker{display:none}
+#jr-times summary:after{content:'＋';font-size:18px}
+#jr-times[open] summary:after{content:'−'}
+#jr-times .jr-body{padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);font-size:14px}
+#jr-times label{display:grid;gap:5px;font-weight:600;min-width:0}
+#jr-times input,#jr-times select{box-sizing:border-box;min-width:0;width:100%;height:44px;border:1px solid #abc7bb;border-radius:8px;padding:0 8px;color:#164e41;background:white;font-size:16px}
+#jr-times .jr-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#jr-times table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+#jr-times th,#jr-times td{padding:8px 2px;text-align:center;border-bottom:1px solid #e2ece7}
+#jr-times th{background:#195c50;color:white;font-size:13px;overflow-wrap:anywhere}
+#jr-times tr:nth-child(even){background:#f3f8f5}
+#jr-times a{color:#155b4e;text-decoration:underline}
+#jr-times small{font-size:13px;line-height:1.6}
+</style>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -248,13 +344,14 @@ body,main{background:#edf0ef}
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">Ski Resorts <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="Lessons submenu">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="en_teine.html" aria-current="page">Sapporo Teine</a></li>
-          <li role="none"><a role="menuitem" href="en_onze.html">Otaru Onze</a></li>
-          <li role="none"><a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a></li>
-          <li role="none"><a role="menuitem" href="en_asari.html">Asarigawa Onsen</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">Sapporo</span></li>
+<li role="none"><a role="menuitem" href="en_teine.html" aria-current="page">Sapporo Teine</a></li>
+<li role="none"><a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">Otaru</span></li>
+<li role="none"><a role="menuitem" href="en_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="en_asari.html">Asari</a></li>
+
+</ul>
       </li>
 
       <li class="has-dropdown" role="none">
@@ -299,10 +396,13 @@ body,main{background:#edf0ef}
 
           <div class="mob-subtitle">Ski Resorts</div>
           
-          <a href="en_teine.html" role="menuitem" aria-current="page">Sapporo Teine</a>
-          <a href="en_onze.html" role="menuitem">Otaru Onze</a>
-          <a href="en_kokusai.html" role="menuitem">Sapporo Kokusai</a>
-          <a href="en_asari.html" role="menuitem">Asarigawa Onsen</a>
+          <div class="resort-region">Sapporo</div>
+<a role="menuitem" href="en_teine.html" aria-current="page">Sapporo Teine</a>
+<a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a>
+<div class="resort-region">Otaru</div>
+<a role="menuitem" href="en_onze.html">ONZE</a>
+<a role="menuitem" href="en_asari.html">Asari</a>
+
 
           <div class="mob-subtitle">Features</div>
           <a href="en_safe.html" role="menuitem">Columns</a>
@@ -319,20 +419,31 @@ body,main{background:#edf0ef}
 <!-- Mobile overlay -->
 <div id="mobOverlay" aria-hidden="true" hidden></div>
 
-<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">SAPPORO TEINE · HOKKAIDO</span><h1>Sapporo Teine</h1><p class="s-sub">Snowy peaks, just minutes from the city.</p><p class="s-hero-intro">Perched on the western edge of Sapporo, Teine combines the convenience of the city with the serenity of nature. Just a short ride from downtown, it’s often called Sapporo’s own “backyard mountain.”</p><div class="teine-hero-more"><p>On bluebird days, the upper slopes open to sweeping views of the skyline and Ishikari Bay. The resort’s well-groomed, varied terrain caters to every rider—from absolute beginners and growing intermediates to seasoned skiers chasing steeper lines.</p><p>Families will also find a dedicated kids’ zone, making Teine a welcoming spot for everyone—friends, couples, and children alike.</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="Full view of the ski slopes at Sapporo Teine" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">Trails</span>15 trails</div><div><span class="fact-label">Areas</span>Olympia + Highland</div><div><span class="fact-label">Access</span>About 40 min by car</div><div><span class="fact-label">Summit</span>1,023 m</div></div></section>
+<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">TEINE · SAPPORO · HOKKAIDO</span><h1>Sapporo Teine</h1><p class="s-sub">Snowy peaks, just minutes from the city.</p><p class="s-hero-intro">Perched on the western edge of Sapporo, Teine combines the convenience of the city with the serenity of nature. Just a short ride from downtown, it’s often called Sapporo’s own “backyard mountain.”</p><div class="teine-hero-more"><p>On bluebird days, the upper slopes open to sweeping views of the skyline and Ishikari Bay. The resort’s well-groomed, varied terrain caters to every rider—from absolute beginners and growing intermediates to seasoned skiers chasing steeper lines.</p><p>Families will also find a dedicated kids’ zone, making Teine a welcoming spot for everyone—friends, couples, and children alike.</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="Full view of the ski slopes at Sapporo Teine" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">Trails</span>15 trails</div><div><span class="fact-label">Areas</span>Olympia + Highland</div><div><span class="fact-label">Access</span>About 40 min by car</div><div><span class="fact-label">Summit</span>1,023 m</div></div></section>
 <section class="s-wrap"><div class="s-layout"><div class="resort-toc-rail"><nav class="resort-toc s-toc" aria-label="Contents"><a href="#features">Resort highlights</a><a href="#public">Public transport</a><a href="#car">By car</a><a href="#rental">Resort rentals</a><a href="#sotorent">Station rentals</a><a href="#lesson">Ask about lessons</a></nav></div><div>
 <article id="features" class="s-section"><h2>Resort highlights</h2><p>The resort has 15 trails in two zones. Its official trail mix is 35% beginner, 40% intermediate and 25% advanced, with a longest run of about 6 km. Olympia suits newer skiers and families; Highland offers steeper terrain.</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/course" target="_blank" rel="noopener noreferrer">Official trail map ↗</a><a href="https://sapporo-teine.com/snow/" target="_blank" rel="noopener noreferrer">Resort website ↗</a></div></article>
-<article id="public" class="s-section"><h2>Public transport</h2><p>Take JR to Teine Station, then board the JR Hokkaido Bus at stop 3 outside the south exit. Last season the trip took about 16 minutes to Olympia, then another 12 minutes to Highland. Check current dates, fares and timetables before traveling.</p><div class="teine-route-map"><div class="teine-route-title">JR train + local bus</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>Sapporo Station</strong><small>JR train to Teine</small></li><li><span class="teine-route-dot">2</span><strong>Teine Station</strong><small>South exit</small></li><li><span class="teine-route-dot">3</span><strong>Bus stop 3</strong><small>JR Hokkaido Bus</small></li><li><span class="teine-route-dot">4</span><strong>Sapporo Teine</strong><small>Olympia / Highland</small></li></ol></div><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">JR bus and resort access ↗</a></div><p style="margin-top:18px">The reservation-only Big Runs bus connects selected Sapporo hotels with the resort. Last season it offered a round-trip bus and seven-hour lift-pass package, as well as bus-only tickets. Check the new season’s details before booking.</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">Big Runs bus package ↗</a></div></article>
+<article id="public" class="s-section"><h2>Public transport</h2><p>Take the JR Hokkaido Bus from stop 3 at Teine Station’s south exit. Allow about 15 minutes to Olympia or 25 minutes to Highland on a direct bus.</p><div class="teine-route-map"><div class="teine-route-title">JR train + local bus</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>Sapporo Station</strong><small>JR train to Teine</small></li><li><span class="teine-route-dot">2</span><strong>Teine Station</strong><small>South exit</small></li><li><span class="teine-route-dot">3</span><strong>Bus stop 3</strong><small>JR Hokkaido Bus</small></li><li><span class="teine-route-dot">4</span><strong>Sapporo Teine</strong><small>Olympia / Highland</small></li></ol></div><details id="jr-times" data-station="Teine Stn. South Exit" data-exception="19:15 and 20:10 do not run">
+<summary>JR bus timetable · 2026–27</summary>
+<div class="jr-body">
+<div class="jr-options">
+<label>Travel date<input type="date" min="2026-12-05" max="2027-03-28" value="2026-12-05"></label>
+<label>Direction<select><option>To the resort</option><option>To Teine Station</option></select></label>
+<label>Resort stop<select><option>Olympia</option><option>Highland</option></select></label>
+</div>
+<output aria-live="polite"></output><table aria-label="JR bus timetable · 2026–27"></table>
+<small>Departures on the left, arrivals on the right. One way ¥1,000 per adult and ¥500 per child. Weather or resort closures may cause delays or cancellations.</small>
+<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf" target="_blank" rel="noopener noreferrer">Official PDF (Japanese) ↗</a>
+</div></details><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">JR bus and resort access ↗</a><a href="https://sapporo-teine.com/snow/plan/k-winter-pass/original" target="_blank" rel="noopener noreferrer">Free shuttle (KWP members only) ↗</a></div><p style="margin-top:18px">The reservation-only Big Runs bus connects selected Sapporo hotels with the resort. Last season it offered a round-trip bus and seven-hour lift-pass package, as well as bus-only tickets. Check the new season’s details before booking.</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">Big Runs bus package ↗</a></div></article>
 <article id="car" class="s-section"><h2>By car</h2><p>Allow about 40 minutes from central Sapporo or 10 minutes from Teine IC. Parking is free. Winter road conditions affect journey times; choose the Olympia or Highland destination before setting your route.</p><div class="teine-drive-map"><div><strong>Central Sapporo</strong><span>About 40 min</span></div><div><strong>Teine IC</strong><span>About 10 min</span></div><div><strong>Parking</strong><span>Free</span></div></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sapporo%20Teine%20Ski%20Resort" target="_blank" rel="noopener noreferrer">Open resort in Google Maps ↗</a></div></article>
-<article id="rental" class="s-section"><h2>Resort rentals</h2><p>Rental counters are in both the Olympia and Highland Ski Centers. The examples below are from the resort’s official 2026–27 rates. Reserve ahead and check sizes.</p><p><strong>One-day examples: ski or snowboard set ¥9,200 adult / ¥7,600 child; equipment plus clothing ¥16,500 adult / ¥13,600 child. Peak rates differ.</strong></p><details class="teine-rental"><summary>More rental prices and conditions</summary><p>Transport and rental details can change each season. Please check the latest official information.</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">Official resort rental prices ↗</a></div></details></article>
-<article id="sotorent" class="s-section"><h2>Station rentals (Snowboard / Ski)</h2><p><strong>SOTORENT Teine Station store — 2026–27 rental prices</strong></p><p>About a three-minute walk from JR Teine Station. Each item shows 1-, 2- and 3-day prices together for easy comparison. Child rates apply through age 12; check accessory availability with the store. These prices come from the current page and should be checked with the store before booking.</p><div class="teine-photo-grid" aria-label="Photos of SOTORENT Teine Station"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT Teine Station storefront — Click to enlarge"><img src="img/teine/sotorent1.jpg" alt="SOTORENT Teine Station storefront" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="Ski and snowboard rental area inside SOTORENT — Click to enlarge"><img src="img/teine/sotorent2.jpg" alt="Ski and snowboard rental area inside SOTORENT" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT counter and seating area — Click to enlarge"><img src="img/teine/sotorent3.jpg" alt="SOTORENT counter and seating area" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="Coffee served at SOTORENT — Click to enlarge"><img src="img/teine/sotorent4.jpg" alt="Coffee served at SOTORENT" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">SOTORENT on Google Maps ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT website ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">Ski sets include skis and poles; snowboard sets include board and bindings. Full sets also include jacket, pants, helmet and goggles.</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">Scroll horizontally when needed to view all package details and prices.</span><span class="teine-mobile-hint">Compare 1-, 2- and 3-day prices directly below each item. Scroll down to browse.</span></p><div class="teine-rental"><h3>Standard set</h3><p class="teine-rental-hint">Choose snowboard or skis; boots are included. Ski sets include poles, and snowboard sets include bindings.</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥7,800</dd></div><div><dt>2 days</dt><dd>¥13,300</dd></div><div><dt>3 days</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥6,800</dd></div><div><dt>2 days</dt><dd>¥11,700</dd></div><div><dt>3 days</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full set<small class="teine-package-contents">(Snowboard / skis, poles for skis, boots, jacket, pants, helmet, goggles)</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥13,000</dd></div><div><dt>2 days</dt><dd>¥22,100</dd></div><div><dt>3 days</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥9,800</dd></div><div><dt>2 days</dt><dd>¥17,600</dd></div><div><dt>3 days</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium set</h3><p class="teine-rental-hint">Choose snowboard or skis; boots are included. Ski sets include poles, and snowboard sets include bindings.</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥9,800</dd></div><div><dt>2 days</dt><dd>¥17,600</dd></div><div><dt>3 days</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥7,800</dd></div><div><dt>2 days</dt><dd>¥13,300</dd></div><div><dt>3 days</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full set<small class="teine-package-contents">(Snowboard / skis, poles for skis, boots, jacket, pants, helmet, goggles)</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥15,000</dd></div><div><dt>2 days</dt><dd>¥25,500</dd></div><div><dt>3 days</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥11,000</dd></div><div><dt>2 days</dt><dd>¥19,800</dd></div><div><dt>3 days</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>Boots, clothing &amp; accessories · 1 day</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th>Type / contents</th><th>1 day</th><th>2 days</th><th>3 days</th></tr></thead><tbody><tr><td>Adult · SKI BOOTS OR SNOWBOARD BOOTS</td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>Adult · JACKET OR PANTS</td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>Adult · HELMET</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · GOGGLES</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · HIP PROTECTORS</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>Adult · TURTLE HIP PROTECTOR</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · SKI BOOTS OR SNOWBOARD BOOTS</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · JACKET OR PANTS</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · HELMET</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>Kids · GOGGLES</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · SKI BOOTS OR SNOWBOARD BOOTS</h4><dl><div><dt>1 day</dt><dd>¥3,000</dd></div><div><dt>2 days</dt><dd>¥5,400</dd></div><div><dt>3 days</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · JACKET OR PANTS</h4><dl><div><dt>1 day</dt><dd>¥3,000</dd></div><div><dt>2 days</dt><dd>¥5,400</dd></div><div><dt>3 days</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · HELMET</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · GOGGLES</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · HIP PROTECTORS</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · TURTLE HIP PROTECTOR</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · SKI BOOTS OR SNOWBOARD BOOTS</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · JACKET OR PANTS</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · HELMET</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · GOGGLES</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div></div></details></article>
+<article id="rental" class="s-section"><h2>Resort rentals</h2><p>Rental counters are in the Olympia and Highland Ski Centers. These are the resort’s official 2026–2027 rates. Check sizes and availability before booking.</p><p><strong>One-day set: adult ¥9,200 (peak ¥10,500), child ¥7,600 (peak ¥8,900). Equipment plus jacket and pants: adult ¥16,500 (peak ¥18,900), child ¥13,600 (peak ¥16,000).</strong></p><details class="teine-rental official-rental-details"><summary>View full official rental prices and conditions</summary><p class="official-rental-note">All prices include tax. Prices in parentheses apply during the peak period, December 26, 2026–January 3, 2027. Adults: ages 13+; children: ages 12 and under.</p><section class="official-price-group"><h3>Ski / snowboard equipment</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="Ski / snowboard equipment"><table class="official-price-table"><caption>Ski / snowboard equipment · 2026–2027</caption><thead><tr><th scope="col">Rental item</th><th scope="col">Duration</th><th scope="col">Adult (13+)</th><th scope="col">Child (12 and under)</th></tr></thead><tbody><tr><th scope="row">Ski / snowboard set</th><td>1 day</td><td>¥9,200（¥10,500）</td><td>¥7,600（¥8,900）</td></tr><tr><th scope="row">Ski / snowboard set</th><td>2 days</td><td>¥17,400（¥20,000）</td><td>¥14,200（¥16,800）</td></tr><tr><th scope="row">Ski / snowboard set</th><td>3 days</td><td>¥25,600（¥29,500）</td><td>¥20,800（¥24,700）</td></tr><tr><th scope="row">Ski / snowboard set</th><td>Night skiing</td><td>¥6,200（¥7,000）</td><td>¥4,800（¥5,700）</td></tr><tr><th scope="row">Equipment set + jacket and pants</th><td>1 day</td><td>¥16,500（¥18,900）</td><td>¥13,600（¥16,000）</td></tr><tr><th scope="row">Skis / snowboard only</th><td>1 day</td><td>¥6,300（¥7,100）</td><td>¥4,900（¥5,700）</td></tr><tr><th scope="row">Skis / snowboard only</th><td>Night skiing</td><td>¥4,200（¥4,800）</td><td>¥3,300（¥3,900）</td></tr><tr><th scope="row">Boots only</th><td>1 day</td><td>¥4,400（¥5,000）</td><td>¥3,600（¥4,200）</td></tr><tr><th scope="row">Boots only</th><td>Night skiing</td><td>¥3,100（¥3,700）</td><td>¥2,500（¥3,100）</td></tr><tr><th scope="row">Ski poles</th><td>1 day</td><td>¥1,700</td><td>¥1,500</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>Ski / snowboard set · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥9,200（¥10,500）</dd></div><div><dt>Child (12 and under)</dt><dd>¥7,600（¥8,900）</dd></div></dl></div><div class="official-price-card"><h4>Ski / snowboard set · 2 days</h4><dl><div><dt>Adult (13+)</dt><dd>¥17,400（¥20,000）</dd></div><div><dt>Child (12 and under)</dt><dd>¥14,200（¥16,800）</dd></div></dl></div><div class="official-price-card"><h4>Ski / snowboard set · 3 days</h4><dl><div><dt>Adult (13+)</dt><dd>¥25,600（¥29,500）</dd></div><div><dt>Child (12 and under)</dt><dd>¥20,800（¥24,700）</dd></div></dl></div><div class="official-price-card"><h4>Ski / snowboard set · Night skiing</h4><dl><div><dt>Adult (13+)</dt><dd>¥6,200（¥7,000）</dd></div><div><dt>Child (12 and under)</dt><dd>¥4,800（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>Equipment set + jacket and pants · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥16,500（¥18,900）</dd></div><div><dt>Child (12 and under)</dt><dd>¥13,600（¥16,000）</dd></div></dl></div><div class="official-price-card"><h4>Skis / snowboard only · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥6,300（¥7,100）</dd></div><div><dt>Child (12 and under)</dt><dd>¥4,900（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>Skis / snowboard only · Night skiing</h4><dl><div><dt>Adult (13+)</dt><dd>¥4,200（¥4,800）</dd></div><div><dt>Child (12 and under)</dt><dd>¥3,300（¥3,900）</dd></div></dl></div><div class="official-price-card"><h4>Boots only · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>Child (12 and under)</dt><dd>¥3,600（¥4,200）</dd></div></dl></div><div class="official-price-card"><h4>Boots only · Night skiing</h4><dl><div><dt>Adult (13+)</dt><dd>¥3,100（¥3,700）</dd></div><div><dt>Child (12 and under)</dt><dd>¥2,500（¥3,100）</dd></div></dl></div><div class="official-price-card"><h4>Ski poles · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥1,700</dd></div><div><dt>Child (12 and under)</dt><dd>¥1,500</dd></div></dl></div></div></section><section class="official-price-group"><h3>Jacket and pants</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="Jacket and pants"><table class="official-price-table"><caption>Jacket and pants · 2026–2027</caption><thead><tr><th scope="col">Rental item</th><th scope="col">Duration</th><th scope="col">Adult (13+)</th><th scope="col">Child (12 and under)</th></tr></thead><tbody><tr><th scope="row">Jacket and pants</th><td>1 day</td><td>¥7,300（¥8,400）</td><td>¥6,000（¥7,100）</td></tr><tr><th scope="row">Jacket and pants</th><td>2 days</td><td>¥13,600（¥15,800）</td><td>¥11,000（¥13,200）</td></tr><tr><th scope="row">Jacket and pants</th><td>3 days</td><td>¥19,900（¥23,200）</td><td>¥16,000（¥19,300）</td></tr><tr><th scope="row">Jacket and pants</th><td>Night skiing</td><td>¥4,400（¥5,000）</td><td>¥3,700（¥4,300）</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>Jacket and pants · 1 day</h4><dl><div><dt>Adult (13+)</dt><dd>¥7,300（¥8,400）</dd></div><div><dt>Child (12 and under)</dt><dd>¥6,000（¥7,100）</dd></div></dl></div><div class="official-price-card"><h4>Jacket and pants · 2 days</h4><dl><div><dt>Adult (13+)</dt><dd>¥13,600（¥15,800）</dd></div><div><dt>Child (12 and under)</dt><dd>¥11,000（¥13,200）</dd></div></dl></div><div class="official-price-card"><h4>Jacket and pants · 3 days</h4><dl><div><dt>Adult (13+)</dt><dd>¥19,900（¥23,200）</dd></div><div><dt>Child (12 and under)</dt><dd>¥16,000（¥19,300）</dd></div></dl></div><div class="official-price-card"><h4>Jacket and pants · Night skiing</h4><dl><div><dt>Adult (13+)</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>Child (12 and under)</dt><dd>¥3,700（¥4,300）</dd></div></dl></div></div></section><section class="official-price-group"><h3>Accessories</h3><p class="official-rental-note">The official accessory table does not separate adult and child prices.</p><div class="official-price-scroll" role="region" tabindex="0" aria-label="Accessories"><table class="official-price-table"><caption>Accessories · 2026–2027</caption><thead><tr><th scope="col">Rental item</th><th scope="col">Duration</th><th scope="col">Regular</th><th scope="col">Peak</th></tr></thead><tbody><tr><th scope="row">Hat, goggles and gloves set</th><td>1 day</td><td>¥3,500</td><td>¥4,100</td></tr><tr><th scope="row">Hat / goggles / gloves, single item</th><td>1 day</td><td>¥1,700</td><td>¥2,000</td></tr><tr><th scope="row">Helmet</th><td>1 day</td><td>¥3,300</td><td>¥3,900</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>Hat, goggles and gloves set · 1 day</h4><dl><div><dt>Regular</dt><dd>¥3,500</dd></div><div><dt>Peak</dt><dd>¥4,100</dd></div></dl></div><div class="official-price-card"><h4>Hat / goggles / gloves, single item · 1 day</h4><dl><div><dt>Regular</dt><dd>¥1,700</dd></div><div><dt>Peak</dt><dd>¥2,000</dd></div></dl></div><div class="official-price-card"><h4>Helmet · 1 day</h4><dl><div><dt>Regular</dt><dd>¥3,300</dd></div><div><dt>Peak</dt><dd>¥3,900</dd></div></dl></div></div></section><p class="official-rental-note">Ski sets include skis, boots and poles; snowboard sets include the board and boots. Clothing rentals and equipment-plus-clothing sets exclude small accessories such as hats, gloves and goggles.</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">View official 2026–2027 resort rental rates ↗</a></div></details></article>
+<article id="sotorent" class="s-section"><h2>Station rentals (Snowboard / Ski)</h2><p><strong>SOTORENT Teine Station store — 2026–27 rental prices</strong></p><p>About a three-minute walk from JR Teine Station. Each item shows 1-, 2- and 3-day prices together for easy comparison. Child rates apply through age 12; check accessory availability with the store. These prices come from the current page and should be checked with the store before booking.</p><div class="teine-photo-grid" aria-label="Photos of SOTORENT Teine Station"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT Teine Station storefront — Click to enlarge"><img src="img/teine/sotorent1.jpg" alt="SOTORENT Teine Station storefront" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="Ski and snowboard rental area inside SOTORENT — Click to enlarge"><img src="img/teine/sotorent2.jpg" alt="Ski and snowboard rental area inside SOTORENT" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT counter and seating area — Click to enlarge"><img src="img/teine/sotorent3.jpg" alt="SOTORENT counter and seating area" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="Coffee served at SOTORENT — Click to enlarge"><img src="img/teine/sotorent4.jpg" alt="Coffee served at SOTORENT" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">SOTORENT on Google Maps ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT website ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">Ski sets include skis and poles; snowboard sets include board and bindings. Full sets also include jacket, pants, helmet and goggles.</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">Scroll horizontally when needed to view all package details and prices.</span><span class="teine-mobile-hint">Compare 1-, 2- and 3-day prices directly below each item. Scroll down to browse.</span></p><div class="teine-rental"><h3>Standard set</h3><p class="teine-rental-hint">Choose snowboard or skis; boots are included. Ski sets include poles, and snowboard sets include bindings.</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥7,800</dd></div><div><dt>2 days</dt><dd>¥13,300</dd></div><div><dt>3 days</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥6,800</dd></div><div><dt>2 days</dt><dd>¥11,700</dd></div><div><dt>3 days</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full set<small class="teine-package-contents">(Snowboard / skis, poles for skis, boots, jacket, pants, helmet, goggles)</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥13,000</dd></div><div><dt>2 days</dt><dd>¥22,100</dd></div><div><dt>3 days</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥9,800</dd></div><div><dt>2 days</dt><dd>¥17,600</dd></div><div><dt>3 days</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium set</h3><p class="teine-rental-hint">Choose snowboard or skis; boots are included. Ski sets include poles, and snowboard sets include bindings.</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥9,800</dd></div><div><dt>2 days</dt><dd>¥17,600</dd></div><div><dt>3 days</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · Snowboard / skis with boots (ski poles included for skis)<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 day</dt><dd>¥7,800</dd></div><div><dt>2 days</dt><dd>¥13,300</dd></div><div><dt>3 days</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full set<small class="teine-package-contents">(Snowboard / skis, poles for skis, boots, jacket, pants, helmet, goggles)</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th scope="col">Type / contents</th><th scope="col">1 day</th><th scope="col">2 days</th><th scope="col">3 days</th></tr></thead><tbody><tr><td>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · complete set<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥15,000</dd></div><div><dt>2 days</dt><dd>¥25,500</dd></div><div><dt>3 days</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Child · complete set<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 day</dt><dd>¥11,000</dd></div><div><dt>2 days</dt><dd>¥19,800</dd></div><div><dt>3 days</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>Boots, clothing &amp; accessories · 1 day</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="Rental contents and prices, scroll horizontally"><table class="teine-price"><thead><tr><th>Type / contents</th><th>1 day</th><th>2 days</th><th>3 days</th></tr></thead><tbody><tr><td>Adult · SKI BOOTS OR SNOWBOARD BOOTS</td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>Adult · JACKET OR PANTS</td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>Adult · HELMET</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · GOGGLES</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Adult · HIP PROTECTORS</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>Adult · TURTLE HIP PROTECTOR</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · SKI BOOTS OR SNOWBOARD BOOTS</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · JACKET OR PANTS</td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>Kids · HELMET</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>Kids · GOGGLES</td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>Adult · SKI BOOTS OR SNOWBOARD BOOTS</h4><dl><div><dt>1 day</dt><dd>¥3,000</dd></div><div><dt>2 days</dt><dd>¥5,400</dd></div><div><dt>3 days</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · JACKET OR PANTS</h4><dl><div><dt>1 day</dt><dd>¥3,000</dd></div><div><dt>2 days</dt><dd>¥5,400</dd></div><div><dt>3 days</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · HELMET</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · GOGGLES</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · HIP PROTECTORS</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Adult · TURTLE HIP PROTECTOR</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · SKI BOOTS OR SNOWBOARD BOOTS</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · JACKET OR PANTS</h4><dl><div><dt>1 day</dt><dd>¥2,000</dd></div><div><dt>2 days</dt><dd>¥3,600</dd></div><div><dt>3 days</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · HELMET</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>Kids · GOGGLES</h4><dl><div><dt>1 day</dt><dd>¥1,500</dd></div><div><dt>2 days</dt><dd>¥2,700</dd></div><div><dt>3 days</dt><dd>¥3,800</dd></div></dl></div></div></details><details class="sotorent-shuttle"><summary id="sotorent-shuttle-title">SOTORENT shuttle｜Times & service requirements</summary><p class="shuttle-season">Published service period: December 1, 2026–end of March 2027.</p><div class="sotorent-shuttle-grid"><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-out-title"><h4 id="sotorent-out-title">Outbound｜To the ski resort</h4><p>Departure times</p><ul class="sotorent-shuttle-times"><li><time datetime="08:00">08:00</time></li><li><time datetime="09:00">09:00</time></li><li><time datetime="10:00">10:00</time></li><li><time datetime="11:00">11:00</time></li></ul><dl><dt>Booking method</dt><dd>First-come, first-served. No advance reservations accepted.</dd><dt>Pickup location</dt><dd><a href="https://en.soto.rent/shop/#access_station" target="_blank" rel="noopener noreferrer">SOTORENT Teine Station Store ↗</a></dd></dl></section><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-back-title"><h4 id="sotorent-back-title">Return｜From the ski resort</h4><p>Departure times</p><ul class="sotorent-shuttle-times"><li><time datetime="16:00">16:00</time></li><li><time datetime="17:00">17:00</time></li><li><time datetime="18:00">18:00</time></li></ul><dl><dt>Booking method</dt><dd>Only for guests who used the outbound shuttle. Reserve your return during the outbound journey.</dd><dt>Pickup location</dt><dd>Sapporo Teine (Olympia Zone)</dd></dl></section></div><p>Departs at the scheduled time or when full. Weather and road conditions may cause delays or cancellations.</p><details class="sotorent-shuttle-rules"><summary>Service requirements</summary><ul><li>Customers renting ski or snowboard equipment at SOTORENT Teine Station receive one free round trip on the first rental day only.</li><li>For multi-day rentals, the shuttle is still available only on the first day.</li><li>Both outbound and return trips must be used on the same day.</li><li>No advance outbound reservations; first-come, first-served.</li></ul><p>For group bookings, every member must meet these requirements.</p></details><a class="sotorent-shuttle-source" href="https://en.soto.rent/free-shuttle-service/" target="_blank" rel="noopener noreferrer">View SOTORENT’s official shuttle information ↗</a></details></article>
 <article id="lesson" class="s-section teine-cta"><h2>Interested in a lesson at Teine?</h2><p>MOPO can arrange lessons at Teine. Dates and prices are being confirmed, and Teine is not yet in our online booking form. Send your preferred date, group size and experience level by WhatsApp or email; we will reply with availability, pricing and meeting details.</p><div class="teine-actions"><a href="mailto:support@moposki.com?subject=Teine%20lesson%20inquiry&amp;body=Preferred%20date%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%E6%9C%9F%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%9A%0AGroup%20size%20/%20%E4%BA%BA%E6%95%B8%20/%20%E4%BA%BA%E6%95%B0%EF%BC%9A%0ASki%20or%20snowboard%20/%20%E9%9B%99%E6%9D%BF%E6%88%96%E5%96%AE%E6%9D%BF%20/%20%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%EF%BC%9A%0AExperience%20/%20%E6%BB%91%E9%9B%AA%E7%B6%93%E9%A9%97%20/%20%E6%BB%91%E8%B5%B0%E7%B5%8C%E9%A8%93%EF%BC%9A" target="_blank" rel="noopener noreferrer">Book a lesson now</a><a class="resort-price-link" href="en_mopoindex.html#pricing">View lesson prices</a><a href="https://wa.me/message/UNIMMBBQN5NTC1" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a><a href="mailto:support@moposki.com?subject=Teine%20lesson%20inquiry&amp;body=Preferred%20date%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%E6%9C%9F%20/%20%E5%B8%8C%E6%9C%9B%E6%97%A5%EF%BC%9A%0AGroup%20size%20/%20%E4%BA%BA%E6%95%B8%20/%20%E4%BA%BA%E6%95%B0%EF%BC%9A%0ASki%20or%20snowboard%20/%20%E9%9B%99%E6%9D%BF%E6%88%96%E5%96%AE%E6%9D%BF%20/%20%E3%82%B9%E3%82%AD%E3%83%BC%E3%83%BB%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89%EF%BC%9A%0AExperience%20/%20%E6%BB%91%E9%9B%AA%E7%B6%93%E9%A9%97%20/%20%E6%BB%91%E8%B5%B0%E7%B5%8C%E9%A8%93%EF%BC%9A" target="_blank" rel="noopener noreferrer">Email instead</a></div><p class="teine-caption" style="margin-top:12px">Please include your preferred date, group size and skiing or snowboarding experience.</p></article>
 <p class="teine-season">Transport and rental details can change each season. Please check the latest official information.</p>
 </div></div></section></main>
 <dialog class="sotorent-lightbox" id="sotorentLightbox" aria-label="Enlarged SOTORENT photo"><button class="sotorent-lightbox-close" type="button" aria-label="Close enlarged photo">×</button><img id="sotorentLightboxImage" alt=""></dialog>
 
 <!-- Footer (follow TC homepage links; EN uses en_ prefix) -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="Site map">
     <div class="container">
       <div class="cols">
@@ -346,12 +457,14 @@ body,main{background:#edf0ef}
         <div>
           <h4>Ski Resorts</h4>
           <ul>
-            
-            <li><a href="en_teine.html" aria-current="page">Sapporo Teine</a></li>
-            <li><a href="en_onze.html">Otaru Onze</a></li>
-            <li><a href="en_kokusai.html">Sapporo Kokusai</a></li>
-            <li><a href="en_asari.html">Asarigawa Onsen</a></li>
-          </ul>
+
+<li><a href="en_teine.html" aria-current="page">Sapporo Teine</a></li>
+<li><a href="en_kokusai.html">Sapporo Kokusai</a></li>
+
+<li><a href="en_onze.html">ONZE</a></li>
+<li><a href="en_asari.html">Asari</a></li>
+
+</ul>
         </div>
         <div>
           <h4>Features</h4>
@@ -506,5 +619,141 @@ html, body { overflow-x: clip; }
 })();
 </script>
 
+<script id="mobile-rental-menu-script">
+(() => {
+  const lang = (document.documentElement.lang || '').toLowerCase();
+  const words = lang.startsWith('ja') ? {
+    title:'レンタル料金を選ぶ',category:'用品・セット',item:'プラン・対象',peak:'繁忙期',hint:'メニューで用品とプランを選ぶと、料金を大きく表示します。'
+  } : lang.startsWith('en') ? {
+    title:'Choose your rental',category:'Equipment / package',item:'Plan / age group',peak:'Peak',hint:'Choose equipment and a plan from the menus to see larger, easy-to-read prices.'
+  } : {
+    title:'選擇租借項目',category:'用品／套裝類別',item:'方案／適用對象',peak:'旺季',hint:'從選單選擇用品與方案，即可查看放大的租借價格。'
+  };
+  const textOf = node => {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('small').forEach(node => node.remove());
+    return copy.textContent.replace(/\s+/g,' ').trim();
+  };
+  function enhance(root, groups, prefix) {
+    if (!root || !groups.length || root.querySelector('.mobile-rental-menu')) return;
+    const menu = document.createElement('div');
+    menu.className = 'mobile-rental-menu';
+    const title = document.createElement('h3');
+    title.textContent = words.title;
+    menu.append(title);
+    function selectField(labelText, id) {
+      const field = document.createElement('div');
+      field.className = 'rental-menu-field';
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = labelText;
+      const select = document.createElement('select');
+      select.id = id;
+      field.append(label, select);
+      menu.append(field);
+      return select;
+    }
+    const category = selectField(words.category, prefix + '-category');
+    const item = selectField(words.item, prefix + '-item');
+    const preview = document.createElement('div');
+    preview.className = 'rental-preview';
+    preview.setAttribute('aria-live','polite');
+    preview.setAttribute('aria-atomic','true');
+    menu.append(preview);
+    groups.forEach((group,index) => category.add(new Option(group.label,String(index))));
+    function showPrice() {
+      const group = groups[Number(category.value)];
+      const source = group.cards[Number(item.value)];
+      if (!source) return;
+      const card = source.cloneNode(true);
+      card.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      card.querySelectorAll('dd').forEach(dd => {
+        const match = dd.textContent.trim().match(/^(¥[\d,]+)[（(](¥[\d,]+)[）)]$/);
+        const amount = document.createElement('strong');
+        amount.className = 'rental-price-main';
+        amount.textContent = match ? match[1] : dd.textContent.trim();
+        dd.replaceChildren(amount);
+        if (match) {
+          const peak = document.createElement('span');
+          peak.className = 'rental-price-peak';
+          peak.textContent = words.peak + ' ' + match[2];
+          dd.append(peak);
+        }
+      });
+      preview.replaceChildren(card);
+      if (group.hint) {
+        const hint = document.createElement('p');
+        hint.className = 'rental-menu-hint';
+        hint.textContent = group.hint;
+        preview.prepend(hint);
+      }
+    }
+    function showItems() {
+      const group = groups[Number(category.value)];
+      item.replaceChildren();
+      group.cards.forEach((card,index) => item.add(new Option(textOf(card.querySelector('h4')),String(index))));
+      item.value = '0';
+      showPrice();
+    }
+    category.addEventListener('change',showItems);
+    item.addEventListener('change',showPrice);
+    category.value = '0';
+    showItems();
+    groups[0].source.before(menu);
+    groups.forEach(group => group.source.classList.add('mobile-rental-source'));
+    root.querySelectorAll('.teine-mobile-hint').forEach(node => node.textContent = words.hint);
+  }
+  const official = document.querySelector('#rental .official-rental-details');
+  const officialGroups = official ? [...official.querySelectorAll('.official-price-group')].map(source => ({
+    source, label:textOf(source.querySelector('h3')),
+    cards:[...source.querySelectorAll('.official-price-card')],
+    hint:source.querySelector('.official-rental-note')?.textContent.trim() || ''
+  })).filter(group => group.cards.length) : [];
+  enhance(official, officialGroups, 'resort-rental');
+  const station = document.querySelector('#sotorent');
+  const stationGroups = station ? [...station.querySelectorAll('.teine-mobile-prices')].map(list => {
+    const source = list.closest('.teine-rental');
+    return {
+      source, label:textOf(source.querySelector(':scope > h3, :scope > summary')),
+      cards:[...list.querySelectorAll('.teine-mobile-price-card')],
+      hint:source.querySelector('.teine-rental-hint')?.textContent.trim() || ''
+    };
+  }).filter(group => group.source && group.cards.length) : [];
+  enhance(station, stationGroups, 'station-rental');
+})();
+</script>
+<script>
+(() => {
+ const root=document.getElementById('jr-times');
+ const [date,direction,stop]=root.querySelectorAll('input,select');
+ const result=root.querySelector('output'), table=root.querySelector('table');
+ const calendar='CCCCCCCAABBBBBAAAAAAAAAAAAAAAAAAAAAAAABBBBAABBBBBAABBBBBAABBBBBAABBBABAABBBBBAABABBBAABBBBBBBBBBBBBBCCCCCCCCCCCCCC';
+ // Each service has three rows in travel order. Null means the bus skips Highland.
+ const schedules=[[["08:15","08:35","08:55","09:15","09:35","09:55","10:20","10:50","11:20","11:50","12:30","14:25","15:20"],["08:30","08:50","09:10","09:30","09:50","10:10","10:35","11:05","11:35","12:05","12:45","14:40","15:35"],["08:40",null,"09:20","09:40",null,"10:20","10:45","11:15",null,"12:15","12:55",null,null]],[["08:15","08:35","09:15","09:35","10:20","11:20","12:30","14:25","15:20"],["08:30","08:50","09:30","09:50","10:35","11:35","12:45","14:40","15:35"],["08:40",null,"09:40",null,"10:45",null,"12:55",null,null]],[["08:15","09:35","10:20","12:30","15:20"],["08:30","09:50","10:35","12:45","15:35"],["08:40",null,"10:45","12:55",null]],[["13:05","14:40","15:05",null,"16:00",null,"16:30",null,null,null,null,null,null],["13:15","14:50","15:15","15:45","16:10","16:25","16:40","16:55","17:20","17:45","18:25","19:15","20:10"],["13:30","15:05","15:30","16:00","16:25","16:40","16:55","17:10","17:35","18:00","18:40","19:30","20:25"]],[["13:05","15:05",null,"16:00","16:30",null,null,null,null],["13:15","15:15","15:45","16:10","16:40","16:55","17:20","18:25","20:10"],["13:30","15:30","16:00","16:25","16:55","17:10","17:35","18:40","20:25"]],[["13:05",null,"16:30",null,null],["13:15","15:45","16:40","17:20","20:10"],["13:30","16:00","16:55","17:35","20:25"]]];
+ const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ if(today>=date.min && today<=date.max) date.value=today;
+ function render(){
+   const key=calendar[(date.valueAsNumber-Date.parse(date.min))/86400000];
+   table.hidden=!key;
+   if(!key){result.textContent=date.min+' – '+date.max;table.innerHTML='';return}
+   const back=direction.selectedIndex===1, high=stop.selectedIndex===1;
+   const [first,middle,last]=schedules['ABC'.indexOf(key)+(back?3:0)];
+   const start=back&&!high?middle:first, end=!back&&!high?middle:last;
+   const special=date.value==='2026-12-31'&&back;
+   result.textContent=date.value+' · '+key+(special?' · '+root.dataset.exception:'');
+   const station=root.dataset.station,resort=stop.value;
+   let rows='';
+   start.forEach((time,i)=>{
+     if(!time||!end[i]||(special&&middle[i]>='19:15'))return;
+     rows+='<tr><td>'+time+'</td><td>'+end[i]+'</td></tr>';
+   });
+   table.innerHTML='<thead><tr><th scope="col">'+(back?resort:station)+'</th><th scope="col">'+(back?station:resort)+'</th></tr></thead><tbody>'+rows+'</tbody>';
+ }
+ root.addEventListener('change',render);
+ date.addEventListener('input',render);
+ render();
+})();
+</script>
 </body>
 </html>

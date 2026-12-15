@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="zh-Hant">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -33,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- 共用 CSS -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261113-resort-titles">
 
   <link rel="icon" href="/img/iconw.png" type="image/png">
   <link rel="shortcut icon" href="/img/iconw.png" type="image/png">
@@ -262,6 +263,101 @@ body,main{background:#edf0ef}
  #sotorent .teine-mobile-price-card dd{margin:5px 0 0;line-height:1.4}
 }
 </style>
+<style id="sotorent-shuttle-style">
+
+/* Visible shuttle schedule, separate from the rental-price disclosure. */
+#sotorent .sotorent-shuttle{margin:26px 0;padding:24px;border:1px solid #e2e9e4;border-radius:14px;background:#f9faf7;color:#172b34}
+#sotorent .sotorent-shuttle h4{margin:0 0 16px;font-size:18px;line-height:1.5;color:#172b34}
+#sotorent .sotorent-shuttle p{font-size:15px;line-height:1.8;margin:0 0 14px;color:#52616a}
+#sotorent .sotorent-shuttle .shuttle-season{font-size:14px}
+#sotorent .sotorent-shuttle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
+#sotorent .sotorent-shuttle-leg{min-width:0;border-top:1px solid #e2e9e4;padding-top:18px}
+#sotorent .sotorent-shuttle-times{display:flex;flex-wrap:wrap;gap:10px 18px;list-style:none;padding:0;margin:0 0 18px}
+#sotorent .sotorent-shuttle-times li{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:#172b34;font-variant-numeric:tabular-nums}
+#sotorent .sotorent-shuttle dl{margin:0;font-size:15px;line-height:1.8}
+#sotorent .sotorent-shuttle dt{font-weight:600;color:#172b34;margin-top:14px}
+#sotorent .sotorent-shuttle dd{margin:4px 0 0;color:#52616a}
+#sotorent .sotorent-shuttle a{color:#1b6555;text-decoration:underline;text-underline-offset:4px}
+#sotorent .sotorent-shuttle a:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#sotorent .sotorent-shuttle-source{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.8}
+@media(max-width:760px){#sotorent .sotorent-shuttle-grid{grid-template-columns:1fr}#sotorent .sotorent-shuttle{padding:22px 18px}}
+#sotorent .sotorent-shuttle-rules{margin:20px 0 8px;padding-top:16px;border-top:1px solid #e2e9e4;font-size:14px;line-height:1.8;color:#52616a}
+#sotorent .sotorent-shuttle-rules ul{padding-left:20px;margin:8px 0}
+#sotorent .sotorent-shuttle .sotorent-shuttle-rules li,#sotorent .sotorent-shuttle .sotorent-shuttle-rules p{font-size:14px;line-height:1.8;margin:4px 0;color:#52616a}
+#sotorent .sotorent-shuttle>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:700;line-height:1.45}
+#sotorent .sotorent-shuttle[open]>summary{margin-bottom:16px}
+#sotorent .sotorent-shuttle-rules>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;min-height:44px;color:#1b6555;font-size:14px;font-weight:600;line-height:1.8}
+#sotorent .sotorent-shuttle summary::-webkit-details-marker{display:none}
+#sotorent .sotorent-shuttle>summary::after,#sotorent .sotorent-shuttle-rules>summary::after{content:"＋";flex-shrink:0}
+#sotorent .sotorent-shuttle[open]>summary::after,#sotorent .sotorent-shuttle-rules[open]>summary::after{content:"－"}
+#sotorent .sotorent-shuttle summary:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+</style>
+<style id="official-rental-style">
+
+/* Official resort prices: tables on desktop, readable item cards on mobile. */
+#rental .official-price-group{margin:26px 0}
+#rental .official-price-group h3{margin:0 0 14px;font-size:18px;line-height:1.6;color:#172b34}
+#rental .official-price-scroll{max-width:100%;overflow-x:auto;border:1px solid #e2e9e4;border-radius:8px;scrollbar-width:thin}
+#rental .official-price-scroll:focus-visible{outline:2px solid #1b6555;outline-offset:4px}
+#rental .official-price-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;line-height:1.7;color:#52616a}
+#rental .official-price-table caption{text-align:left;padding:12px;background:#f9faf7;font-size:14px;font-weight:600;color:#172b34}
+#rental .official-price-table th,#rental .official-price-table td{padding:11px 12px;border-top:1px solid #e2e9e4;text-align:left;vertical-align:middle}
+#rental .official-price-table thead th{background:#edf3ef;color:#183b37;font-weight:600}
+#rental .official-price-table tbody th{font-weight:500;color:#28413e;min-width:160px}
+#rental .official-price-table td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+#rental .official-rental-note{font-size:14px;line-height:1.8;color:#60736f;margin:14px 0}
+#rental .official-price-cards{display:none}
+@media(max-width:640px){
+ #rental .official-price-scroll{display:none}
+ #rental .official-price-cards{display:grid;gap:12px}
+ #rental .official-price-card{min-width:0;padding:14px 12px;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ #rental .official-price-card h4{margin:0 0 12px;color:#28413e;font-size:14px;line-height:1.65;font-weight:600}
+ #rental .official-price-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding-top:10px;border-top:1px solid #e7eeea}
+ #rental .official-price-card dt{font-size:12px;line-height:1.6;color:#60736f}
+ #rental .official-price-card dd{margin:5px 0 0;font-size:14px;line-height:1.8;font-weight:600;color:#1b6555;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+}
+</style>
+<style id="mobile-rental-menu-style">
+/* Progressive mobile menus: original tables/cards remain as the no-script fallback. */
+.mobile-rental-menu{display:none}
+@media(max-width:640px){
+ :is(#rental,#sotorent) .mobile-rental-source{display:none!important}
+ :is(#rental,#sotorent) .mobile-rental-menu{display:block;margin:20px 0 24px;padding:0;background:transparent;border:0;border-radius:0;min-width:0}
+ :is(#rental,#sotorent) .mobile-rental-menu>h3{font-size:18px!important;line-height:1.5;margin:0 0 18px!important;color:#183b37}
+ :is(#rental,#sotorent) .rental-menu-field{margin-bottom:16px;min-width:0}
+ :is(#rental,#sotorent) .rental-menu-field label{display:block;margin-bottom:8px;font-size:16px;font-weight:600;line-height:1.6;color:#28413e}
+ :is(#rental,#sotorent) .rental-menu-field select{display:block;width:100%;max-width:100%;min-height:52px;padding:12px 36px 12px 12px;border:1px solid #a9c4bc;border-radius:8px;background:#fff;color:#183b37;font:inherit;font-size:17px;line-height:1.6;text-overflow:ellipsis}
+ :is(#rental,#sotorent) .rental-menu-field select:focus-visible{outline:2px solid #1b6555;outline-offset:3px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .official-price-card,
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview .teine-mobile-price-card{display:block;margin:20px 0 0;padding:18px 14px;min-width:0;background:#fff;border:1px solid #d9e6df;border-radius:10px}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4{font-size:18px;line-height:1.65;margin:0 0 16px;font-weight:600;color:#183b37;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview h4 small{display:block;margin-top:6px;font-size:14px;line-height:1.6;font-weight:400;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;border:0;width:100%}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start;min-width:0;padding:14px 0;text-align:left;border:0;border-top:1px solid #e7eeea}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dt{font-size:15px;line-height:1.7;margin:0;padding-top:3px;color:#52616a;overflow-wrap:anywhere}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-preview dd{margin:0;text-align:right;line-height:1.4;white-space:normal;color:#1b6555}
+ :is(#rental,#sotorent) .rental-price-main{display:block;font-size:24px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ :is(#rental,#sotorent) .rental-price-peak{display:block;margin-top:6px;font-size:16px;font-weight:500;line-height:1.6;color:#60736f}
+ :is(#rental,#sotorent) .mobile-rental-menu .rental-menu-hint{font-size:15px;line-height:1.8;margin:16px 0 0;color:#52616a}
+}
+</style>
+<style>
+#jr-times{margin-top:16px;color:#174d43;border:1px solid #c7dbd1;border-radius:12px;overflow:hidden}
+#jr-times summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eff6f2;cursor:pointer;padding:14px;font-size:15px;font-weight:700;list-style:none}
+#jr-times summary::-webkit-details-marker{display:none}
+#jr-times summary:after{content:'＋';font-size:18px}
+#jr-times[open] summary:after{content:'−'}
+#jr-times .jr-body{padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);font-size:14px}
+#jr-times label{display:grid;gap:5px;font-weight:600;min-width:0}
+#jr-times input,#jr-times select{box-sizing:border-box;min-width:0;width:100%;height:44px;border:1px solid #abc7bb;border-radius:8px;padding:0 8px;color:#164e41;background:white;font-size:16px}
+#jr-times .jr-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#jr-times table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+#jr-times th,#jr-times td{padding:8px 2px;text-align:center;border-bottom:1px solid #e2ece7}
+#jr-times th{background:#195c50;color:white;font-size:13px;overflow-wrap:anywhere}
+#jr-times tr:nth-child(even){background:#f3f8f5}
+#jr-times a{color:#155b4e;text-decoration:underline}
+#jr-times small{font-size:13px;line-height:1.6}
+</style>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -275,13 +371,14 @@ body,main{background:#edf0ef}
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">滑雪場介紹 <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="滑雪課程子選單">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="teine.html">札幌手稻</a></li>
-          <li role="none"><a role="menuitem" href="onze.html">小樽ONZE</a></li>
-          <li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
-          <li role="none"><a role="menuitem" href="asari.html">朝里川溫泉</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="teine.html" aria-current="page">札幌手稻</a></li>
+<li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="asari.html">朝里川</a></li>
+
+</ul>
       </li>
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">主題文章 <span class="caret">▾</span></a>
@@ -319,10 +416,13 @@ body,main{background:#edf0ef}
           <a href="news.html" role="menuitem">最新消息</a>
           <a href="mopo.html" role="menuitem">關於 MOPO</a>
           <div class="mob-subtitle">滑雪場介紹</div>
-          <a href="teine.html" role="menuitem">札幌手稻</a>
-          <a href="onze.html" role="menuitem">小樽ONZE</a>
-          <a href="kokusai.html" role="menuitem">札幌國際</a>
-          <a href="asari.html" role="menuitem">朝里川溫泉</a>
+          <div class="resort-region">札幌</div>
+<a role="menuitem" href="teine.html" aria-current="page">札幌手稻</a>
+<a role="menuitem" href="kokusai.html">札幌國際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="onze.html">ONZE</a>
+<a role="menuitem" href="asari.html">朝里川</a>
+
           <div class="mob-subtitle">主題文章</div>
           <a href="safe.html" role="menuitem">專欄文章</a>
           <a href="trip.html" role="menuitem">觀光主題</a>
@@ -337,22 +437,33 @@ body,main{background:#edf0ef}
 <div id="mobOverlay" aria-hidden="true" hidden></div>
 
 
-<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">SAPPORO TEINE · HOKKAIDO</span><h1>札幌手稻滑雪場</h1><p class="s-sub">從第一次踏上雪地，到找到下一段喜歡的雪道</p><p class="s-hero-intro">住在札幌，也能把一天留給雪山。手稻滑雪場結合城市近郊的便利與多樣雪道，晴天時還能遠望札幌市區與石狩灣，為北海道旅程添上一段不一樣的風景。</p><div class="teine-hero-more"><p>不論喜歡單板還是雙板，第一次滑雪或已經有經驗，手稻都有值得慢慢探索的雪道。帶著孩子、另一半或朋友，從適合自己的路線開始，享受一起出遊的雪上時光。</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="札幌手稻滑雪場的雪道全景" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">雪道</span>15 條雪道</div><div><span class="fact-label">雪區</span>Olympia・Highland</div><div><span class="fact-label">交通</span>札幌開車約 40 分鐘</div><div><span class="fact-label">山頂</span>1,023 m</div></div></section>
+<main id="home"><section class="s-hero" aria-label="Sapporo Teine"><div class="s-hero-inner"><span class="s-eyebrow">TEINE · SAPPORO · HOKKAIDO</span><h1>札幌手稻滑雪場</h1><p class="s-sub">從第一次踏上雪地，到找到下一段喜歡的雪道</p><p class="s-hero-intro">住在札幌，也能把一天留給雪山。手稻滑雪場結合城市近郊的便利與多樣雪道，晴天時還能遠望札幌市區與石狩灣，為北海道旅程添上一段不一樣的風景。</p><div class="teine-hero-more"><p>不論喜歡單板還是雙板，第一次滑雪或已經有經驗，手稻都有值得慢慢探索的雪道。帶著孩子、另一半或朋友，從適合自己的路線開始，享受一起出遊的雪上時光。</p></div></div><figure class="teine-hero-image"><img src="panel3.jpg" alt="札幌手稻滑雪場的雪道全景" width="2080" height="1560" fetchpriority="high"></figure></section><section class="teine-intro"><div class="teine-facts"><div><span class="fact-label">雪道</span>15 條雪道</div><div><span class="fact-label">雪區</span>Olympia・Highland</div><div><span class="fact-label">交通</span>札幌開車約 40 分鐘</div><div><span class="fact-label">山頂</span>1,023 m</div></div></section>
 <section class="s-wrap"><div class="s-layout"><div class="resort-toc-rail"><nav class="resort-toc s-toc" aria-label="Contents"><a href="#features">雪場特色</a><a href="#learning">地形與滑雪樂趣</a><a href="#family">親子滑雪</a><a href="#public">大眾運輸</a><a href="#car">自行開車</a><a href="#rental">雪具租借（官方租借）</a><a href="#sotorent">雪具租借（車站租借）</a><a href="#questions">行前提醒</a><a href="#lesson">詢問課程與空檔</a></nav></div><div>
 <article id="features" class="s-section"><h2>手稻雪場特色：從緩坡到進階挑戰</h2><p>札幌手稻滑雪場分為 Olympia 與 Highland 兩區，共有 15 條雪道，最長滑行路線約 6 公里。Olympia 的緩坡適合認識滑雪；Highland 則有更多地形變化，也有適合進階滑雪者的挑戰。選擇雪道時，除了程度，也要考慮當日雪況與開放範圍。</p><p>住在札幌、想把滑雪排進旅行的人，可以先依同行者的程度選擇雪區，再安排交通與租借。上課的集合地點也應先確認，避免抵達後才發現人在不同雪區。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/course" target="_blank" rel="noopener noreferrer">查看官方雪道地圖 ↗</a><a href="https://sapporo-teine.com/snow/" target="_blank" rel="noopener noreferrer">雪場官網 ↗</a></div></article>
 <article id="learning" class="s-section"><h2>從寬闊緩坡到多變地形，手稻讓每個階段都有樂趣</h2><h3>第一次滑雪，從適合的緩坡開始</h3><p>手稻有適合入門的緩坡，讓第一次滑雪的你，有空間熟悉雪具與滑行的感覺。MOPO 的單板、雙板課程都歡迎零基礎學員，教練會依學習進度安排練習，不用急著跟上別人的速度。</p><h3>有了基礎，在不同雪道上練出更多樂趣</h3><p>從緩坡到坡度與地形的變化，手稻讓練習不只停留在同一條雪道。無論是想把單板轉彎連得更順，還是改善雙板轉彎的節奏與穩定度，都可以在預約時填寫目前的程度與學習目標。MOPO 教練會依你的滑行情況與當天雪況選擇路線，讓練習更有重點，也有機會享受不同雪道的風景。</p></article>
 <article id="family" class="s-section"><h2>帶孩子滑雪，留下全家都喜歡的回憶</h2><p>孩子與大人的學習步調不同。MOPO 團隊有持兒童滑雪教學證照的教練，會依年齡與滑雪經驗確認課程安排，讓每位成員都能朝自己的目標練習。</p><p>預約時請填寫每位成員的年齡、程度，以及中文、廣東話或英文的授課語言偏好；實際安排與集合資訊以課程確認通知為準。</p><p class="teine-family-note"><strong>分組提醒</strong>單板與雙板須分開預訂；程度差距較大時，請分開預訂，或聯絡客服確認分組方式。</p><div class="teine-actions"><a href="index.html#pricing">查看課程價格</a><a href="booking.html" target="_blank" rel="noopener noreferrer">立即預約課程</a></div></article>
-<article id="public" class="s-section"><h2>大眾運輸</h2><p>搭 JR 到手稻站，從南口 3 號乘車處轉搭 JR 北海道巴士。上一雪季車程約 16 分鐘到 Olympia，繼續約 12 分鐘到 Highland。班次、票價與營運期間請在出發前確認。</p><div class="teine-route-map"><div class="teine-route-title">從札幌搭 JR＋巴士</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>札幌站</strong><small>搭 JR 往手稻</small></li><li><span class="teine-route-dot">2</span><strong>手稻站</strong><small>南口出站</small></li><li><span class="teine-route-dot">3</span><strong>3 號乘車處</strong><small>搭 JR 北海道巴士</small></li><li><span class="teine-route-dot">4</span><strong>手稻雪場</strong><small>Olympia／Highland</small></li></ol></div><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">查看 JR 巴士／雪場交通資訊 ↗</a></div><p style="margin-top:18px">Big Runs 預約制巴士從札幌市區指定飯店直達雪場。上一雪季提供來回車票與 7 小時纜車票套票，也可單買巴士票；下季方案請以官方公告為準。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">查看 Big Runs 巴士套票 ↗</a></div></article>
+<article id="public" class="s-section"><h2>大眾運輸</h2><p>搭 JR 到手稻站，從南口 3 號乘車處轉搭 JR 北海道巴士。到 Olympia 約 15 分鐘，直達 Highland 約 25 分鐘。</p><div class="teine-route-map"><div class="teine-route-title">從札幌搭 JR＋巴士</div><ol class="teine-journey"><li><span class="teine-route-dot">1</span><strong>札幌站</strong><small>搭 JR 往手稻</small></li><li><span class="teine-route-dot">2</span><strong>手稻站</strong><small>南口出站</small></li><li><span class="teine-route-dot">3</span><strong>3 號乘車處</strong><small>搭 JR 北海道巴士</small></li><li><span class="teine-route-dot">4</span><strong>手稻雪場</strong><small>Olympia／Highland</small></li></ol></div><details id="jr-times" data-station="手稻站南口" data-exception="19:15、20:10 停駛">
+<summary>JR 巴士時刻表｜2026–27</summary>
+<div class="jr-body">
+<div class="jr-options">
+<label>乘車日期<input type="date" min="2026-12-05" max="2027-03-28" value="2026-12-05"></label>
+<label>方向<select><option>去程・前往雪場</option><option>回程・返回手稻站</option></select></label>
+<label>雪場站點<select><option>Olympia</option><option>Highland</option></select></label>
+</div>
+<output aria-live="polite"></output><table aria-label="JR 巴士時刻表｜2026–27"></table>
+<small>左欄為出發時間，右欄為抵達時間。單程成人 ¥1,000、兒童 ¥500。天候不佳或雪場關閉時，班次可能延誤或停駛。</small>
+<a href="https://sapporo-teine.com/snow/wp-content/uploads/2026/11/JRBusTimeTable_JP.pdf" target="_blank" rel="noopener noreferrer">官方時刻表 PDF（日文） ↗</a>
+</div></details><div class="teine-actions"><a href="https://sapporo-teine.com/snow/access/other" target="_blank" rel="noopener noreferrer">查看 JR 巴士／雪場交通資訊 ↗</a><a href="https://sapporo-teine.com/snow/plan/k-winter-pass/original" target="_blank" rel="noopener noreferrer">免費接駁車（KWP 會員限定） ↗</a></div><p style="margin-top:18px">Big Runs 預約制巴士從札幌市區指定飯店直達雪場。上一雪季提供來回車票與 7 小時纜車票套票，也可單買巴士票；下季方案請以官方公告為準。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/plan/bus-pack" target="_blank" rel="noopener noreferrer">查看 Big Runs 巴士套票 ↗</a></div></article>
 <article id="car" class="s-section"><h2>自行開車</h2><p>從札幌市中心約 40 分鐘、手稻 IC 約 10 分鐘；雪場設有免費停車場。冬季路況可能影響行車時間，導航前請先確認要前往 Olympia 或 Highland。</p><div class="teine-drive-map"><div><strong>札幌市中心</strong><span>約 40 分鐘</span></div><div><strong>手稻 IC</strong><span>約 10 分鐘</span></div><div><strong>停車場</strong><span>免費</span></div></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sapporo%20Teine%20Ski%20Resort" target="_blank" rel="noopener noreferrer">開啟雪場 Google 地圖 ↗</a></div></article>
-<article id="rental" class="s-section"><h2>雪具租借（官方租借）</h2><p>雪場在 Olympia 與 Highland Ski Center 均設有租借處。以下為官方 2026–27 雪季價格範例。建議出發前預約並確認尺寸。</p><p><strong>1 天參考：成人雙板／單板套裝 ¥9,200；兒童 ¥7,600。成人雪具＋服裝 ¥16,500；兒童 ¥13,600。旺季價格另計。</strong></p><details class="teine-rental"><summary>查看其他租借價格與規定</summary><p>交通與租借資訊可能隨雪季調整，請以官方最新公告為準。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">查看雪場官方租借價目 ↗</a></div></details></article>
-<article id="sotorent" class="s-section"><h2>雪具租借（車站租借｜單板／雙板）</h2><p>SOTORENT 手稻站前店距離 JR 手稻站步行約 1 分鐘，提供單板、雙板及滑雪服裝租借。</p><details class="teine-rental teine-station-details"><summary>展開店家照片、租借價格與詳細資訊</summary><p><strong>SOTORENT 手稻站前店 — 2026–27 租借價格</strong></p><p>從 JR 手稻站步行約 3 分鐘。各項直接列出 1、2、3 天價格，方便比較。兒童為 12 歲以下；配件供應請向店家確認。以下價格依目前頁面資料整理，預約前請以店家公告確認。</p><div class="teine-photo-grid" aria-label="SOTORENT 手稻站前店照片"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT 手稻站前店外觀 — 點擊放大"><img src="img/teine/sotorent1.jpg" alt="SOTORENT 手稻站前店外觀" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="SOTORENT 店內雪具租借區 — 點擊放大"><img src="img/teine/sotorent2.jpg" alt="SOTORENT 店內雪具租借區" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT 店內櫃檯與休息區 — 點擊放大"><img src="img/teine/sotorent3.jpg" alt="SOTORENT 店內櫃檯與休息區" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="SOTORENT 店內咖啡 — 點擊放大"><img src="img/teine/sotorent4.jpg" alt="SOTORENT 店內咖啡" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">開啟 SOTORENT Google 地圖 ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT 網站 ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">雙板套裝含雪板與雪杖；單板套裝含雪板與固定器。全套另含外套、褲子、頭盔及護目鏡。</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">表格內容較寬時可左右滑動查看完整內容與價格。</span><span class="teine-mobile-hint">每項用具下方直接列出 1、2、3 天價格，可上下瀏覽比較。</span></p><div class="teine-rental"><h3>Standard 標準套裝</h3><p class="teine-rental-hint">可選單板或雙板（Snowboard / Ski），均含鞋子（Boots）；雙板含雪杖，單板含固定器。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥7,800</dd></div><div><dt>2 天</dt><dd>¥13,300</dd></div><div><dt>3 天</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥6,800</dd></div><div><dt>2 天</dt><dd>¥11,700</dd></div><div><dt>3 天</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full 標準全套裝<small class="teine-package-contents">（單板／雙板，雪杖〔雙板適用〕，含鞋子，雪衣雪褲，安全帽，雪鏡）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥13,000</dd></div><div><dt>2 天</dt><dd>¥22,100</dd></div><div><dt>3 天</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥9,800</dd></div><div><dt>2 天</dt><dd>¥17,600</dd></div><div><dt>3 天</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium 高階套裝</h3><p class="teine-rental-hint">可選單板或雙板（Snowboard / Ski），均含鞋子（Boots）；雙板含雪杖，單板含固定器。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥9,800</dd></div><div><dt>2 天</dt><dd>¥17,600</dd></div><div><dt>3 天</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥7,800</dd></div><div><dt>2 天</dt><dd>¥13,300</dd></div><div><dt>3 天</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full 高階全套裝<small class="teine-package-contents">（單板／雙板，雪杖〔雙板適用〕，含鞋子，雪衣雪褲，安全帽，雪鏡）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥15,000</dd></div><div><dt>2 天</dt><dd>¥25,500</dd></div><div><dt>3 天</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥11,000</dd></div><div><dt>2 天</dt><dd>¥19,800</dd></div><div><dt>3 天</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>雪靴・服裝・配件 · 1 天</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th>類型／內容</th><th>1 天</th><th>2 天</th><th>3 天</th></tr></thead><tbody><tr><td>成人雪靴<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>成人外套／褲子（單件）<br><small lang="en">Adult · JACKET OR PANTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>成人頭盔<br><small lang="en">Adult · HELMET</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護目鏡<br><small lang="en">Adult · GOGGLES</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護具組<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護臀<br><small lang="en">Adult · HIP PROTECTORS</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>成人 Turtle 護臀<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童雪靴<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童外套／褲子（單件）<br><small lang="en">Kids · JACKET OR PANTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童頭盔<br><small lang="en">Kids · HELMET</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>兒童護目鏡<br><small lang="en">Kids · GOGGLES</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人雪靴<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥3,000</dd></div><div><dt>2 天</dt><dd>¥5,400</dd></div><div><dt>3 天</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人外套／褲子（單件）<br><small lang="en">Adult · JACKET OR PANTS</small></h4><dl><div><dt>1 天</dt><dd>¥3,000</dd></div><div><dt>2 天</dt><dd>¥5,400</dd></div><div><dt>3 天</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人頭盔<br><small lang="en">Adult · HELMET</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護目鏡<br><small lang="en">Adult · GOGGLES</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護具組<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護臀<br><small lang="en">Adult · HIP PROTECTORS</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人 Turtle 護臀<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童雪靴<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童外套／褲子（單件）<br><small lang="en">Kids · JACKET OR PANTS</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童頭盔<br><small lang="en">Kids · HELMET</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童護目鏡<br><small lang="en">Kids · GOGGLES</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div></div></details></details></article>
+<article id="rental" class="s-section"><h2>雪具租借（官方租借）</h2><p>雪場在 Olympia 與 Highland Ski Center 均設有租借處。以下整理官方 2026–2027 雪季價格，預約前請確認用具尺寸與供應。</p><p><strong>1 天套裝：成人 ¥9,200（旺季 ¥10,500）；兒童 ¥7,600（旺季 ¥8,900）。雪具＋雪衣雪褲：成人 ¥16,500（旺季 ¥18,900）；兒童 ¥13,600（旺季 ¥16,000）。</strong></p><details class="teine-rental official-rental-details"><summary>查看完整官方租借價格與規定</summary><p class="official-rental-note">所有價格均含稅；括號內為旺季價，適用 2026/12/26–2027/1/3。成人為 13 歲以上，兒童為 12 歲以下。</p><section class="official-price-group"><h3>雙板／單板雪具</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="雙板／單板雪具"><table class="official-price-table"><caption>雙板／單板雪具 · 2026–2027</caption><thead><tr><th scope="col">租借內容</th><th scope="col">天數／時段</th><th scope="col">成人（13 歲以上）</th><th scope="col">兒童（12 歲以下）</th></tr></thead><tbody><tr><th scope="row">雙板／單板套裝</th><td>1 天</td><td>¥9,200（¥10,500）</td><td>¥7,600（¥8,900）</td></tr><tr><th scope="row">雙板／單板套裝</th><td>2 天</td><td>¥17,400（¥20,000）</td><td>¥14,200（¥16,800）</td></tr><tr><th scope="row">雙板／單板套裝</th><td>3 天</td><td>¥25,600（¥29,500）</td><td>¥20,800（¥24,700）</td></tr><tr><th scope="row">雙板／單板套裝</th><td>夜滑</td><td>¥6,200（¥7,000）</td><td>¥4,800（¥5,700）</td></tr><tr><th scope="row">雪具套裝＋雪衣雪褲</th><td>1 天</td><td>¥16,500（¥18,900）</td><td>¥13,600（¥16,000）</td></tr><tr><th scope="row">雙板雪板／單板板身</th><td>1 天</td><td>¥6,300（¥7,100）</td><td>¥4,900（¥5,700）</td></tr><tr><th scope="row">雙板雪板／單板板身</th><td>夜滑</td><td>¥4,200（¥4,800）</td><td>¥3,300（¥3,900）</td></tr><tr><th scope="row">雪鞋</th><td>1 天</td><td>¥4,400（¥5,000）</td><td>¥3,600（¥4,200）</td></tr><tr><th scope="row">雪鞋</th><td>夜滑</td><td>¥3,100（¥3,700）</td><td>¥2,500（¥3,100）</td></tr><tr><th scope="row">雙板雪杖</th><td>1 天</td><td>¥1,700</td><td>¥1,500</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>雙板／單板套裝 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥9,200（¥10,500）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥7,600（¥8,900）</dd></div></dl></div><div class="official-price-card"><h4>雙板／單板套裝 · 2 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥17,400（¥20,000）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥14,200（¥16,800）</dd></div></dl></div><div class="official-price-card"><h4>雙板／單板套裝 · 3 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥25,600（¥29,500）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥20,800（¥24,700）</dd></div></dl></div><div class="official-price-card"><h4>雙板／單板套裝 · 夜滑</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥6,200（¥7,000）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥4,800（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>雪具套裝＋雪衣雪褲 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥16,500（¥18,900）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥13,600（¥16,000）</dd></div></dl></div><div class="official-price-card"><h4>雙板雪板／單板板身 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥6,300（¥7,100）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥4,900（¥5,700）</dd></div></dl></div><div class="official-price-card"><h4>雙板雪板／單板板身 · 夜滑</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥4,200（¥4,800）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥3,300（¥3,900）</dd></div></dl></div><div class="official-price-card"><h4>雪鞋 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥3,600（¥4,200）</dd></div></dl></div><div class="official-price-card"><h4>雪鞋 · 夜滑</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥3,100（¥3,700）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥2,500（¥3,100）</dd></div></dl></div><div class="official-price-card"><h4>雙板雪杖 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥1,700</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥1,500</dd></div></dl></div></div></section><section class="official-price-group"><h3>雪衣雪褲</h3><div class="official-price-scroll" role="region" tabindex="0" aria-label="雪衣雪褲"><table class="official-price-table"><caption>雪衣雪褲 · 2026–2027</caption><thead><tr><th scope="col">租借內容</th><th scope="col">天數／時段</th><th scope="col">成人（13 歲以上）</th><th scope="col">兒童（12 歲以下）</th></tr></thead><tbody><tr><th scope="row">雪衣＋雪褲</th><td>1 天</td><td>¥7,300（¥8,400）</td><td>¥6,000（¥7,100）</td></tr><tr><th scope="row">雪衣＋雪褲</th><td>2 天</td><td>¥13,600（¥15,800）</td><td>¥11,000（¥13,200）</td></tr><tr><th scope="row">雪衣＋雪褲</th><td>3 天</td><td>¥19,900（¥23,200）</td><td>¥16,000（¥19,300）</td></tr><tr><th scope="row">雪衣＋雪褲</th><td>夜滑</td><td>¥4,400（¥5,000）</td><td>¥3,700（¥4,300）</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>雪衣＋雪褲 · 1 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥7,300（¥8,400）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥6,000（¥7,100）</dd></div></dl></div><div class="official-price-card"><h4>雪衣＋雪褲 · 2 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥13,600（¥15,800）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥11,000（¥13,200）</dd></div></dl></div><div class="official-price-card"><h4>雪衣＋雪褲 · 3 天</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥19,900（¥23,200）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥16,000（¥19,300）</dd></div></dl></div><div class="official-price-card"><h4>雪衣＋雪褲 · 夜滑</h4><dl><div><dt>成人（13 歲以上）</dt><dd>¥4,400（¥5,000）</dd></div><div><dt>兒童（12 歲以下）</dt><dd>¥3,700（¥4,300）</dd></div></dl></div></div></section><section class="official-price-group"><h3>配件</h3><p class="official-rental-note">官方配件表未分成人與兒童價。</p><div class="official-price-scroll" role="region" tabindex="0" aria-label="配件"><table class="official-price-table"><caption>配件 · 2026–2027</caption><thead><tr><th scope="col">租借內容</th><th scope="col">天數／時段</th><th scope="col">一般價</th><th scope="col">旺季</th></tr></thead><tbody><tr><th scope="row">帽子、護目鏡、手套三件組</th><td>1 天</td><td>¥3,500</td><td>¥4,100</td></tr><tr><th scope="row">帽子／護目鏡／手套單件</th><td>1 天</td><td>¥1,700</td><td>¥2,000</td></tr><tr><th scope="row">安全帽</th><td>1 天</td><td>¥3,300</td><td>¥3,900</td></tr></tbody></table></div><div class="official-price-cards"><div class="official-price-card"><h4>帽子、護目鏡、手套三件組 · 1 天</h4><dl><div><dt>一般價</dt><dd>¥3,500</dd></div><div><dt>旺季</dt><dd>¥4,100</dd></div></dl></div><div class="official-price-card"><h4>帽子／護目鏡／手套單件 · 1 天</h4><dl><div><dt>一般價</dt><dd>¥1,700</dd></div><div><dt>旺季</dt><dd>¥2,000</dd></div></dl></div><div class="official-price-card"><h4>安全帽 · 1 天</h4><dl><div><dt>一般價</dt><dd>¥3,300</dd></div><div><dt>旺季</dt><dd>¥3,900</dd></div></dl></div></div></section><p class="official-rental-note">雙板套裝含雪板、雪鞋與雪杖；單板套裝含板身與雪鞋。雪衣雪褲與雪具＋服裝套裝均不含帽子、手套、護目鏡等配件。</p><div class="teine-actions"><a href="https://sapporo-teine.com/snow/rental/general" target="_blank" rel="noopener noreferrer">查看雪場官方 2026–2027 租借價目 ↗</a></div></details></article>
+<article id="sotorent" class="s-section"><h2>雪具租借（車站租借｜單板／雙板）</h2><p>SOTORENT 手稻站前店距離 JR 手稻站步行約 1 分鐘，提供單板、雙板及滑雪服裝租借。</p><details class="teine-rental teine-station-details"><summary>展開店家照片、租借價格與詳細資訊</summary><p><strong>SOTORENT 手稻站前店 — 2026–27 租借價格</strong></p><p>從 JR 手稻站步行約 3 分鐘。各項直接列出 1、2、3 天價格，方便比較。兒童為 12 歲以下；配件供應請向店家確認。以下價格依目前頁面資料整理，預約前請以店家公告確認。</p><div class="teine-photo-grid" aria-label="SOTORENT 手稻站前店照片"><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent1.jpg" aria-label="SOTORENT 手稻站前店外觀 — 點擊放大"><img src="img/teine/sotorent1.jpg" alt="SOTORENT 手稻站前店外觀" width="1122" height="1402" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent2.jpg" aria-label="SOTORENT 店內雪具租借區 — 點擊放大"><img src="img/teine/sotorent2.jpg" alt="SOTORENT 店內雪具租借區" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--landscape" type="button" data-full="img/teine/sotorent3.jpg" aria-label="SOTORENT 店內櫃檯與休息區 — 點擊放大"><img src="img/teine/sotorent3.jpg" alt="SOTORENT 店內櫃檯與休息區" width="1448" height="1086" loading="lazy"></button><button class="teine-photo-slot teine-photo-slot--portrait" type="button" data-full="img/teine/sotorent4.jpg" aria-label="SOTORENT 店內咖啡 — 點擊放大"><img src="img/teine/sotorent4.jpg" alt="SOTORENT 店內咖啡" width="1122" height="1402" loading="lazy"></button></div><div class="teine-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SOTORENT%20TEINE%20STATION%20Kitene%20Building%20A%208-27%202-4%20Teinehoncho%20Sapporo" target="_blank" rel="noopener noreferrer">開啟 SOTORENT Google 地圖 ↗</a><a href="https://en.soto.rent/rental/ski-snowbord/store-pickup/" target="_blank" rel="noopener noreferrer">SOTORENT 網站 ↗</a><a href="https://en.soto.rent/wp/wp-content/uploads/2026/08/store-26-27-en.pdf" target="_blank" rel="noopener noreferrer">2026–27 PDF ↗</a></div><p class="teine-rental-hint">雙板套裝含雪板與雪杖；單板套裝含雪板與固定器。全套另含外套、褲子、頭盔及護目鏡。</p><p class="teine-scroll-hint"><span class="teine-desktop-hint">表格內容較寬時可左右滑動查看完整內容與價格。</span><span class="teine-mobile-hint">每項用具下方直接列出 1、2、3 天價格，可上下瀏覽比較。</span></p><div class="teine-rental"><h3>Standard 標準套裝</h3><p class="teine-rental-hint">可選單板或雙板（Snowboard / Ski），均含鞋子（Boots）；雙板含雪杖，單板含固定器。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr><tr><td>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥6,800</td><td>¥11,700</td><td>¥15,900</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥7,800</dd></div><div><dt>2 天</dt><dd>¥13,300</dd></div><div><dt>3 天</dt><dd>¥18,300</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥6,800</dd></div><div><dt>2 天</dt><dd>¥11,700</dd></div><div><dt>3 天</dt><dd>¥15,900</dd></div></dl></div></div></div><div class="teine-rental"><h3>Standard Full 標準全套裝<small class="teine-package-contents">（單板／雙板，雪杖〔雙板適用〕，含鞋子，雪衣雪褲，安全帽，雪鏡）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥13,000</td><td>¥22,100</td><td>¥30,000</td></tr><tr><td>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥13,000</dd></div><div><dt>2 天</dt><dd>¥22,100</dd></div><div><dt>3 天</dt><dd>¥30,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥9,800</dd></div><div><dt>2 天</dt><dd>¥17,600</dd></div><div><dt>3 天</dt><dd>¥24,700</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium 高階套裝</h3><p class="teine-rental-hint">可選單板或雙板（Snowboard / Ski），均含鞋子（Boots）；雙板含雪杖，單板含固定器。</p><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥9,800</td><td>¥17,600</td><td>¥24,700</td></tr><tr><td>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></td><td>¥7,800</td><td>¥13,300</td><td>¥18,300</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Adult · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥9,800</dd></div><div><dt>2 天</dt><dd>¥17,600</dd></div><div><dt>3 天</dt><dd>¥24,700</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 單板／雙板，含鞋子（雙板含雪杖）<br><small lang="en">Kids · SKIS + POLES + BOOTS OR SNOWBOARD + BINDINGS + BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥7,800</dd></div><div><dt>2 天</dt><dd>¥13,300</dd></div><div><dt>3 天</dt><dd>¥18,300</dd></div></dl></div></div></div><div class="teine-rental"><h3>Premium Full 高階全套裝<small class="teine-package-contents">（單板／雙板，雪杖〔雙板適用〕，含鞋子，雪衣雪褲，安全帽，雪鏡）</small></h3><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th scope="col">類型／內容</th><th scope="col">1 天</th><th scope="col">2 天</th><th scope="col">3 天</th></tr></thead><tbody><tr><td>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥15,000</td><td>¥25,500</td><td>¥34,800</td></tr><tr><td>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></td><td>¥11,000</td><td>¥19,800</td><td>¥27,400</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人 · 雪具與服裝全套<br><small lang="en">Adult · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥15,000</dd></div><div><dt>2 天</dt><dd>¥25,500</dd></div><div><dt>3 天</dt><dd>¥34,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童 · 雪具與服裝全套<br><small lang="en">Kids · SKI OR BOARD + BOOTS + JACKETS, PANTS, HELMET, GOGGLES (POLES FOR SKIS)</small></h4><dl><div><dt>1 天</dt><dd>¥11,000</dd></div><div><dt>2 天</dt><dd>¥19,800</dd></div><div><dt>3 天</dt><dd>¥27,400</dd></div></dl></div></div></div><details class="teine-rental" name="sotorent-prices"><summary>雪靴・服裝・配件 · 1 天</summary><div class="teine-table-scroll teine-desktop-prices" role="region" tabindex="0" aria-label="租借內容與價格，可左右捲動"><table class="teine-price"><thead><tr><th>類型／內容</th><th>1 天</th><th>2 天</th><th>3 天</th></tr></thead><tbody><tr><td>成人雪靴<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>成人外套／褲子（單件）<br><small lang="en">Adult · JACKET OR PANTS</small></td><td>¥3,000</td><td>¥5,400</td><td>¥7,600</td></tr><tr><td>成人頭盔<br><small lang="en">Adult · HELMET</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護目鏡<br><small lang="en">Adult · GOGGLES</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護具組<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>成人護臀<br><small lang="en">Adult · HIP PROTECTORS</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>成人 Turtle 護臀<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童雪靴<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童外套／褲子（單件）<br><small lang="en">Kids · JACKET OR PANTS</small></td><td>¥2,000</td><td>¥3,600</td><td>¥5,000</td></tr><tr><td>兒童頭盔<br><small lang="en">Kids · HELMET</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr><tr><td>兒童護目鏡<br><small lang="en">Kids · GOGGLES</small></td><td>¥1,500</td><td>¥2,700</td><td>¥3,800</td></tr></tbody></table></div><div class="teine-mobile-prices" role="list"><div class="teine-mobile-price-card" role="listitem"><h4>成人雪靴<br><small lang="en">Adult · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥3,000</dd></div><div><dt>2 天</dt><dd>¥5,400</dd></div><div><dt>3 天</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人外套／褲子（單件）<br><small lang="en">Adult · JACKET OR PANTS</small></h4><dl><div><dt>1 天</dt><dd>¥3,000</dd></div><div><dt>2 天</dt><dd>¥5,400</dd></div><div><dt>3 天</dt><dd>¥7,600</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人頭盔<br><small lang="en">Adult · HELMET</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護目鏡<br><small lang="en">Adult · GOGGLES</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護具組<br><small lang="en">Adult · PROTECTOR SET (WRIST GUARDS, ELBOW PROTECTORS, KNEE PROTECTORS)</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人護臀<br><small lang="en">Adult · HIP PROTECTORS</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>成人 Turtle 護臀<br><small lang="en">Adult · TURTLE HIP PROTECTOR</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童雪靴<br><small lang="en">Kids · SKI BOOTS OR SNOWBOARD BOOTS</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童外套／褲子（單件）<br><small lang="en">Kids · JACKET OR PANTS</small></h4><dl><div><dt>1 天</dt><dd>¥2,000</dd></div><div><dt>2 天</dt><dd>¥3,600</dd></div><div><dt>3 天</dt><dd>¥5,000</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童頭盔<br><small lang="en">Kids · HELMET</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div><div class="teine-mobile-price-card" role="listitem"><h4>兒童護目鏡<br><small lang="en">Kids · GOGGLES</small></h4><dl><div><dt>1 天</dt><dd>¥1,500</dd></div><div><dt>2 天</dt><dd>¥2,700</dd></div><div><dt>3 天</dt><dd>¥3,800</dd></div></dl></div></div></details></details><details class="sotorent-shuttle"><summary id="sotorent-shuttle-title">SOTORENT 免費接駁車｜時刻與搭乘規定</summary><p class="shuttle-season">官方公告運行期間：2026/12/1 至 2027 年 3 月底。</p><div class="sotorent-shuttle-grid"><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-out-title"><h4 id="sotorent-out-title">去程｜前往雪場</h4><p>發車時間</p><ul class="sotorent-shuttle-times"><li><time datetime="08:00">08:00</time></li><li><time datetime="09:00">09:00</time></li><li><time datetime="10:00">10:00</time></li><li><time datetime="11:00">11:00</time></li></ul><dl><dt>搭乘方式</dt><dd>現場先到先搭，不接受事先預約。</dd><dt>上車地點</dt><dd><a href="https://en.soto.rent/shop/#access_station" target="_blank" rel="noopener noreferrer">SOTORENT 手稻站前店 ↗</a></dd></dl></section><section class="sotorent-shuttle-leg" aria-labelledby="sotorent-back-title"><h4 id="sotorent-back-title">回程｜離開雪場</h4><p>發車時間</p><ul class="sotorent-shuttle-times"><li><time datetime="16:00">16:00</time></li><li><time datetime="17:00">17:00</time></li><li><time datetime="18:00">18:00</time></li></ul><dl><dt>搭乘方式</dt><dd>僅限已搭乘去程者；可在去程車上預約回程。</dd><dt>上車地點</dt><dd>札幌手稻滑雪場（Olympia 奧林匹亞區）</dd></dl></section></div><p>依表定時間或客滿時發車。天候與路況可能造成延誤或停駛。</p><details class="sotorent-shuttle-rules"><summary>搭乘規定</summary><ul><li>限 SOTORENT 手稻站前店雪具租借顧客，租借首日可免費往返一次。</li><li>多日租借亦僅可於首日使用。</li><li>去程與回程須於同一天搭乘。</li><li>去程不接受事先預約，現場先到先搭。</li></ul><p>團體搭乘時，每位成員皆須符合上述條件。</p></details><a class="sotorent-shuttle-source" href="https://en.soto.rent/free-shuttle-service/" target="_blank" rel="noopener noreferrer">查看 SOTORENT 官方接駁資訊 ↗</a></details></article>
 <article id="questions" class="s-section"><h2>安排手稻滑雪前，你可能想知道</h2><ul class="teine-check-list"><li><strong>裝備確認</strong><span>出發前，請對照 MOPO 提供的裝備確認表，看看需要的物品是否都準備好了。</span></li><li><strong>課程費用與租借</strong><span>課程已包含教練專用教學雪票與學員第三者責任保險；學員雪票及裝備租借需另行購買。</span></li><li><strong>交通與集合</strong><span>預留換車與租裝備時間，課程集合地點以預約確認訊息為準。</span></li></ul></article>
 <article id="lesson" class="s-section teine-cta"><h2>你的手稻滑雪日，從這裡開始</h2><p>單板、雙板課程開放預約中。選好日期，安排一場期待的滑雪體驗；有課程問題，也可以透過 LINE 或 Email 聯絡我們。</p><div class="teine-actions"><a href="booking.html" target="_blank" rel="noopener noreferrer">立即預約課程</a><a class="resort-price-link" href="index.html#pricing">查看課程價格</a><a href="https://lin.ee/l9ZY79L" target="_blank" rel="noopener noreferrer">LINE 詢問課程</a><a href="mailto:support@moposki.com?subject=%E6%89%8B%E7%A8%BB%E6%BB%91%E9%9B%AA%E8%AA%B2%E7%A8%8B%E8%A9%A2%E5%95%8F&amp;body=%E5%B8%8C%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E6%88%90%E4%BA%BA%EF%BC%8F%E5%85%92%E7%AB%A5%E4%BA%BA%E6%95%B8%EF%BC%9A%0A%E5%AD%A9%E5%AD%90%E5%B9%B4%E9%BD%A1%EF%BC%9A%0A%E6%AF%8F%E4%BD%8D%E6%88%90%E5%93%A1%E6%83%B3%E5%AD%B8%E5%96%AE%E6%9D%BF%EF%BC%8F%E9%9B%99%E6%9D%BF%EF%BC%9A%0A%E6%AF%8F%E4%BD%8D%E6%88%90%E5%93%A1%E7%9A%84%E6%BB%91%E9%9B%AA%E7%A8%8B%E5%BA%A6%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%8E%88%E8%AA%B2%E8%AA%9E%E8%A8%80%EF%BC%9A%0A%E6%83%B3%E5%AD%B8%E7%9A%84%E5%85%A7%E5%AE%B9%EF%BC%9A%0A">Email 詢問課程</a></div></article>
 <p class="teine-season">交通與租借資訊可能隨雪季調整，請以官方最新公告為準。</p>
 </div></div></section></main>
 <dialog class="sotorent-lightbox" id="sotorentLightbox" aria-label="SOTORENT 照片放大檢視"><button class="sotorent-lightbox-close" type="button" aria-label="關閉大圖">×</button><img id="sotorentLightboxImage" alt=""></dialog>
 
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="網站地圖">
     <div class="container">
       <div class="cols">
@@ -366,12 +477,14 @@ body,main{background:#edf0ef}
         <div>
           <h4>滑雪場介紹</h4>
           <ul>
-            
-            <li><a href="teine.html">札幌手稻</a></li>
-            <li><a href="onze.html">小樽ONZE</a></li>
-            <li><a href="kokusai.html">札幌國際</a></li>
-            <li><a href="asari.html">朝里川溫泉</a></li>
-          </ul>
+
+<li><a href="teine.html" aria-current="page">札幌手稻</a></li>
+<li><a href="kokusai.html">札幌國際</a></li>
+
+<li><a href="onze.html">ONZE</a></li>
+<li><a href="asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>主題文章</h4>
@@ -524,5 +637,141 @@ html, body { overflow-x: clip; }
 })();
 </script>
 
+<script id="mobile-rental-menu-script">
+(() => {
+  const lang = (document.documentElement.lang || '').toLowerCase();
+  const words = lang.startsWith('ja') ? {
+    title:'レンタル料金を選ぶ',category:'用品・セット',item:'プラン・対象',peak:'繁忙期',hint:'メニューで用品とプランを選ぶと、料金を大きく表示します。'
+  } : lang.startsWith('en') ? {
+    title:'Choose your rental',category:'Equipment / package',item:'Plan / age group',peak:'Peak',hint:'Choose equipment and a plan from the menus to see larger, easy-to-read prices.'
+  } : {
+    title:'選擇租借項目',category:'用品／套裝類別',item:'方案／適用對象',peak:'旺季',hint:'從選單選擇用品與方案，即可查看放大的租借價格。'
+  };
+  const textOf = node => {
+    if (!node) return '';
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('small').forEach(node => node.remove());
+    return copy.textContent.replace(/\s+/g,' ').trim();
+  };
+  function enhance(root, groups, prefix) {
+    if (!root || !groups.length || root.querySelector('.mobile-rental-menu')) return;
+    const menu = document.createElement('div');
+    menu.className = 'mobile-rental-menu';
+    const title = document.createElement('h3');
+    title.textContent = words.title;
+    menu.append(title);
+    function selectField(labelText, id) {
+      const field = document.createElement('div');
+      field.className = 'rental-menu-field';
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = labelText;
+      const select = document.createElement('select');
+      select.id = id;
+      field.append(label, select);
+      menu.append(field);
+      return select;
+    }
+    const category = selectField(words.category, prefix + '-category');
+    const item = selectField(words.item, prefix + '-item');
+    const preview = document.createElement('div');
+    preview.className = 'rental-preview';
+    preview.setAttribute('aria-live','polite');
+    preview.setAttribute('aria-atomic','true');
+    menu.append(preview);
+    groups.forEach((group,index) => category.add(new Option(group.label,String(index))));
+    function showPrice() {
+      const group = groups[Number(category.value)];
+      const source = group.cards[Number(item.value)];
+      if (!source) return;
+      const card = source.cloneNode(true);
+      card.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      card.querySelectorAll('dd').forEach(dd => {
+        const match = dd.textContent.trim().match(/^(¥[\d,]+)[（(](¥[\d,]+)[）)]$/);
+        const amount = document.createElement('strong');
+        amount.className = 'rental-price-main';
+        amount.textContent = match ? match[1] : dd.textContent.trim();
+        dd.replaceChildren(amount);
+        if (match) {
+          const peak = document.createElement('span');
+          peak.className = 'rental-price-peak';
+          peak.textContent = words.peak + ' ' + match[2];
+          dd.append(peak);
+        }
+      });
+      preview.replaceChildren(card);
+      if (group.hint) {
+        const hint = document.createElement('p');
+        hint.className = 'rental-menu-hint';
+        hint.textContent = group.hint;
+        preview.prepend(hint);
+      }
+    }
+    function showItems() {
+      const group = groups[Number(category.value)];
+      item.replaceChildren();
+      group.cards.forEach((card,index) => item.add(new Option(textOf(card.querySelector('h4')),String(index))));
+      item.value = '0';
+      showPrice();
+    }
+    category.addEventListener('change',showItems);
+    item.addEventListener('change',showPrice);
+    category.value = '0';
+    showItems();
+    groups[0].source.before(menu);
+    groups.forEach(group => group.source.classList.add('mobile-rental-source'));
+    root.querySelectorAll('.teine-mobile-hint').forEach(node => node.textContent = words.hint);
+  }
+  const official = document.querySelector('#rental .official-rental-details');
+  const officialGroups = official ? [...official.querySelectorAll('.official-price-group')].map(source => ({
+    source, label:textOf(source.querySelector('h3')),
+    cards:[...source.querySelectorAll('.official-price-card')],
+    hint:source.querySelector('.official-rental-note')?.textContent.trim() || ''
+  })).filter(group => group.cards.length) : [];
+  enhance(official, officialGroups, 'resort-rental');
+  const station = document.querySelector('#sotorent');
+  const stationGroups = station ? [...station.querySelectorAll('.teine-mobile-prices')].map(list => {
+    const source = list.closest('.teine-rental');
+    return {
+      source, label:textOf(source.querySelector(':scope > h3, :scope > summary')),
+      cards:[...list.querySelectorAll('.teine-mobile-price-card')],
+      hint:source.querySelector('.teine-rental-hint')?.textContent.trim() || ''
+    };
+  }).filter(group => group.source && group.cards.length) : [];
+  enhance(station, stationGroups, 'station-rental');
+})();
+</script>
+<script>
+(() => {
+ const root=document.getElementById('jr-times');
+ const [date,direction,stop]=root.querySelectorAll('input,select');
+ const result=root.querySelector('output'), table=root.querySelector('table');
+ const calendar='CCCCCCCAABBBBBAAAAAAAAAAAAAAAAAAAAAAAABBBBAABBBBBAABBBBBAABBBBBAABBBABAABBBBBAABABBBAABBBBBBBBBBBBBBCCCCCCCCCCCCCC';
+ // Each service has three rows in travel order. Null means the bus skips Highland.
+ const schedules=[[["08:15","08:35","08:55","09:15","09:35","09:55","10:20","10:50","11:20","11:50","12:30","14:25","15:20"],["08:30","08:50","09:10","09:30","09:50","10:10","10:35","11:05","11:35","12:05","12:45","14:40","15:35"],["08:40",null,"09:20","09:40",null,"10:20","10:45","11:15",null,"12:15","12:55",null,null]],[["08:15","08:35","09:15","09:35","10:20","11:20","12:30","14:25","15:20"],["08:30","08:50","09:30","09:50","10:35","11:35","12:45","14:40","15:35"],["08:40",null,"09:40",null,"10:45",null,"12:55",null,null]],[["08:15","09:35","10:20","12:30","15:20"],["08:30","09:50","10:35","12:45","15:35"],["08:40",null,"10:45","12:55",null]],[["13:05","14:40","15:05",null,"16:00",null,"16:30",null,null,null,null,null,null],["13:15","14:50","15:15","15:45","16:10","16:25","16:40","16:55","17:20","17:45","18:25","19:15","20:10"],["13:30","15:05","15:30","16:00","16:25","16:40","16:55","17:10","17:35","18:00","18:40","19:30","20:25"]],[["13:05","15:05",null,"16:00","16:30",null,null,null,null],["13:15","15:15","15:45","16:10","16:40","16:55","17:20","18:25","20:10"],["13:30","15:30","16:00","16:25","16:55","17:10","17:35","18:40","20:25"]],[["13:05",null,"16:30",null,null],["13:15","15:45","16:40","17:20","20:10"],["13:30","16:00","16:55","17:35","20:25"]]];
+ const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ if(today>=date.min && today<=date.max) date.value=today;
+ function render(){
+   const key=calendar[(date.valueAsNumber-Date.parse(date.min))/86400000];
+   table.hidden=!key;
+   if(!key){result.textContent=date.min+' – '+date.max;table.innerHTML='';return}
+   const back=direction.selectedIndex===1, high=stop.selectedIndex===1;
+   const [first,middle,last]=schedules['ABC'.indexOf(key)+(back?3:0)];
+   const start=back&&!high?middle:first, end=!back&&!high?middle:last;
+   const special=date.value==='2026-12-31'&&back;
+   result.textContent=date.value+' · '+key+(special?' · '+root.dataset.exception:'');
+   const station=root.dataset.station,resort=stop.value;
+   let rows='';
+   start.forEach((time,i)=>{
+     if(!time||!end[i]||(special&&middle[i]>='19:15'))return;
+     rows+='<tr><td>'+time+'</td><td>'+end[i]+'</td></tr>';
+   });
+   table.innerHTML='<thead><tr><th scope="col">'+(back?resort:station)+'</th><th scope="col">'+(back?station:resort)+'</th></tr></thead><tbody>'+rows+'</tbody>';
+ }
+ root.addEventListener('change',render);
+ date.addEventListener('input',render);
+ render();
+})();
+</script>
 </body>
 </html>
