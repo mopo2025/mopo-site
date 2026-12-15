@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="zh-Hant">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -52,7 +53,7 @@
   <link rel="shortcut icon" type="image/png" href="/img/iconw.png?v=20260829">
   <link rel="apple-touch-icon" href="/img/iconw.png?v=20260829">
 
-  <link rel="stylesheet" href="common.css?v=20260718b">
+  <link rel="stylesheet" href="common.css?v=20261104-footercompact">
   <style>
     :root { --bg-top: #E7E9EA; --bg-mid: #FFFFFF; --bg-bottom: #9B9793; --midnight: #0D1B2A; --gold: #C8A45D; --gold-2: #E4CFA3; --ink: #0E1A24; --ink-soft: #3E4A57; --green-dark: #1A4D2E; --shadow: 0 18px 50px rgba(13,27,42,.10); --radius: 16px; --focus: 0 0 0 3px rgba(200,164,93,.22); --slide: 0; --fade: 0; --gray: 0 }
     .hero, .news { position: relative; contain: layout paint }
@@ -893,13 +894,14 @@ summary:focus-visible {
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">滑雪場介紹 <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="滑雪課程子選單">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="teine.html">札幌手稻</a></li>
-          <li role="none"><a role="menuitem" href="onze.html">小樽ONZE</a></li>
-          <li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
-          <li role="none"><a role="menuitem" href="asari.html">朝里川溫泉</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="teine.html">札幌手稻</a></li>
+<li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="asari.html">朝里川</a></li>
+
+</ul>
       </li>
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">主題文章 <span class="caret">▾</span></a>
@@ -937,10 +939,13 @@ summary:focus-visible {
           <a href="news.html" role="menuitem">最新消息</a>
           <a href="mopo.html" role="menuitem">關於 MOPO</a>
           <div class="mob-subtitle">滑雪場介紹</div>
-          <a href="teine.html" role="menuitem">札幌手稻</a>
-          <a href="onze.html" role="menuitem">小樽ONZE</a>
-          <a href="kokusai.html" role="menuitem">札幌國際</a>
-          <a href="asari.html" role="menuitem">朝里川溫泉</a>
+          <div class="resort-region">札幌</div>
+<a role="menuitem" href="teine.html">札幌手稻</a>
+<a role="menuitem" href="kokusai.html">札幌國際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="onze.html">ONZE</a>
+<a role="menuitem" href="asari.html">朝里川</a>
+
           <div class="mob-subtitle">主題文章</div>
           <a href="safe.html" role="menuitem">專欄文章</a>
           <a href="trip.html" role="menuitem">觀光主題</a>
@@ -985,7 +990,6 @@ summary:focus-visible {
           <div class="news-viewport" id="newsViewport">
             <div class="news-row" id="newsRow">
               <a class="news-card" href="./news.html"><img src="news/news-1.png" alt="最新消息 1" loading="lazy" decoding="async"></a>
-              <a class="news-card" id="earlybirdNews" href="./news/latebird2627.html" style="display:none"><img src="news/news-2.jpg" alt="最新消息 2" loading="lazy" decoding="async"></a>
               <a class="news-card" href="./tool/Beginnersguide.html"><img src="news/news-3.jpg" alt="最新消息 3" loading="lazy" decoding="async"></a>
               <a class="news-card" href="teine.html"><img src="news/news-4.jpg" alt="最新消息 4" loading="lazy" decoding="async"></a>
               <a class="news-card" href="kokusai.html"><img src="news/news-5.jpg" alt="最新消息 5" loading="lazy" decoding="async"></a>
@@ -1102,7 +1106,7 @@ summary:focus-visible {
             <div class="local-tabs">
               <button class="tab-btn active" data-tab="standard">平日</button>
               <button class="tab-btn" data-tab="busy">繁忙期</button>
-              <button class="tab-btn" data-tab="spring">季初＆春季 (11/25~12/10、3/6~5/6)</button>
+              <button class="tab-btn" data-tab="spring">季初＆春季 (11/25~12/10、3/6~5/5)</button>
             </div>
 
             <div class="course-type-block">
@@ -1164,7 +1168,7 @@ summary:focus-visible {
                   </div>
                 </div>
                 <div class="season spring">
-                  <table class="table" aria-label="手稻・春季半日價目表">
+                  <table class="table" aria-label="手稻・季初＆春季半日價目表">
                     <thead><tr><th class="people">人數</th><th class="price">金額</th><th></th></tr></thead>
                     <tbody>
                       <tr><td class="people">1~2 人</td><td class="price">日幣 38,500</td><td></td></tr>
@@ -1217,7 +1221,7 @@ summary:focus-visible {
             <div class="local-tabs">
               <button class="tab-btn active" data-tab="standard">平日</button>
               <button class="tab-btn" data-tab="busy">繁忙期</button>
-              <button class="tab-btn" data-tab="spring">春季 (3/6~3/29)</button>
+              <button class="tab-btn" data-tab="spring">季初＆春季 (3/6~3/29)</button>
             </div>
 
             <div class="course-type-block">
@@ -1367,7 +1371,7 @@ summary:focus-visible {
             <div class="local-tabs">
               <button class="tab-btn active" data-tab="standard">平日</button>
               <button class="tab-btn" data-tab="busy">繁忙期</button>
-              <button class="tab-btn" data-tab="spring">季初＆春季 (11/25~12/10、3/6~5/6)</button>
+              <button class="tab-btn" data-tab="spring">季初＆春季 (11/22~12/10、3/6~5/5)</button>
             </div>
 
             <div class="course-type-block">
@@ -1425,7 +1429,7 @@ summary:focus-visible {
             <img class="mobile-thumb" src="img/asari/asari.jpg" alt="朝里川溫泉滑雪場" loading="lazy">
             <div class="head">
               <div class="title">朝里川溫泉｜私人課（全日）</div>
-              <div class="desc"><span class="responsive-desc" data-mobile-copy="全日課程｜2026/12/18 起">2026/12/18 起提供全天課程。春季期間：2027/3/6～3/29。</span></div>
+              <div class="desc"><span class="responsive-desc" data-mobile-copy="全日課程｜2026/12/18 起">2026/12/18 起提供全天課程。春季期間：2027/3/6～4/5。</span></div>
             </div>
             <div class="fromrow">
               <div class="price-tag-group left">
@@ -1444,7 +1448,7 @@ summary:focus-visible {
             <div class="local-tabs">
               <button class="tab-btn active" data-tab="standard">平日</button>
               <button class="tab-btn" data-tab="busy">繁忙期</button>
-              <button class="tab-btn" data-tab="spring">春季 (3/6~3/29)</button>
+              <button class="tab-btn" data-tab="spring">春季 (3/6~4/5)</button>
             </div>
 
             <div class="course-type-block">
@@ -1488,7 +1492,7 @@ summary:focus-visible {
 
             <div class="note-row">
               <div class="note">
-                <p>＊可上課期間：2026/12/18～2027/3/29，僅提供全日課程。春季為 2027/3/6～3/29，其餘日期依平日或繁忙期計價。</p>
+                <p>＊可上課期間：2026/12/18～2027/4/5，僅提供全日課程。春季為 2027/3/6～4/5，其餘日期依平日或繁忙期計價。</p>
                 <p>＊全日課程價格已依 2026-2027 雪季更新，請依時間表為準</p>
                 <p>＊小班制為維護品質最多上課人數為5人</p>
                 <p>＊金額為含稅價格。已含第三人責任保險。纜車票・器材・交通・午餐未包含。</p>
@@ -1496,6 +1500,42 @@ summary:focus-visible {
             </div>
           </div>
         </details>
+        <!-- 5. KIRORO -->
+        <details class="pricecard" id="kiroro">
+          <summary>
+            <img class="mobile-thumb" src="img/Kiroro/KIRORO.jpg" alt="Kiroro 滑雪場" loading="lazy">
+            <div class="head">
+              <div class="title">KIRORO｜私人課（全日）</div>
+              <div class="desc"><span class="responsive-desc" data-mobile-copy="北海道粉雪，平日旺季均一價。">在 Kiroro 的粉雪與森林之間，安排適合自己步調的私人滑雪課程。平日與旺季均一價，無繁忙期加價。</span></div>
+            </div>
+            <div class="fromrow"><div class="price-tag-group left"><span class="pt-label">Full Day</span><span class="pt-price">89,500<small>JPY 起</small></span></div></div>
+            <div class="expand-hint"><span class="hint-open">查看詳細價格與日期 <span aria-hidden="true">⌄</span></span><span class="hint-close" aria-label="收合"><span aria-hidden="true">⌃</span></span></div>
+            <div class="summary-btns">
+              
+              <a class="btn-sm" href="booking.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">預約課程</a>
+            </div>
+          </summary>
+          <div class="pricetable">
+            <div class="busy-dates">平日・旺季均一價，無繁忙期加價；季初＆春季另享下列價格。</div>
+            <div class="local-tabs">
+              <button class="tab-btn active" data-tab="standard">平日・旺季</button>
+              <button class="tab-btn" data-tab="spring">季初＆春季 (12/5~12/10、3/10~5/5)</button>
+            </div>
+            <div class="course-type-block">
+              <span class="course-type-title">全日課程（6 小時，含 1 小時休息）10:00–16:00</span>
+              <div>
+                <div class="season standard active"><table class="table" aria-label="Kiroro・平日・旺季價目表"><thead><tr><th class="people">人數</th><th class="price">金額</th></tr></thead><tbody><tr><td class="people">1~2 人</td><td class="price">日幣 95,500</td></tr><tr><td class="people">3 人</td><td class="price">日幣 100,000</td></tr><tr><td class="people">4 人</td><td class="price">日幣 104,500</td></tr><tr><td class="people">5 人</td><td class="price">日幣 109,000</td></tr></tbody></table></div>
+                <div class="season spring"><table class="table" aria-label="Kiroro・季初＆春季價目表"><thead><tr><th class="people">人數</th><th class="price">金額</th></tr></thead><tbody><tr><td class="people">1~2 人</td><td class="price">日幣 89,500</td></tr><tr><td class="people">3 人</td><td class="price">日幣 94,000</td></tr><tr><td class="people">4 人</td><td class="price">日幣 98,500</td></tr><tr><td class="people">5 人</td><td class="price">日幣 103,000</td></tr></tbody></table></div>
+              </div>
+            </div>
+            <div class="note-row"><div class="note">
+              <p>＊季初＆春季適用期間：2026/12/5～12/10、2027/3/10～5/5。</p>
+              <p>＊以上為每組課程價格，小班制每組最多 5 人。</p>
+              <p>＊金額為含稅價格。已含第三人責任保險。纜車票・器材・交通・午餐未包含。</p>
+            </div></div>
+          </div>
+        </details>
+
       </div>
     </div>
   </section>
@@ -1566,7 +1606,7 @@ summary:focus-visible {
   </section>
 </main>
 
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="網站地圖">
     <div class="container">
       <div class="cols">
@@ -1580,12 +1620,14 @@ summary:focus-visible {
         <div>
           <h4>滑雪場介紹</h4>
           <ul>
-            
-            <li><a href="teine.html">札幌手稻</a></li>
-            <li><a href="onze.html">小樽ONZE</a></li>
-            <li><a href="kokusai.html">札幌國際</a></li>
-            <li><a href="asari.html">朝里川溫泉</a></li>
-          </ul>
+
+<li><a href="teine.html">札幌手稻</a></li>
+<li><a href="kokusai.html">札幌國際</a></li>
+
+<li><a href="onze.html">ONZE</a></li>
+<li><a href="asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>主題文章</h4>
@@ -1684,21 +1726,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // ===== 本頁組件邏輯 =====
-
-// 超早鳥預購消息（news-2）：日本時間 2026/7/10 12:00 才自動出現
-(() => {
-  const card = document.getElementById('earlybirdNews');
-  if (!card) return;
-  // JST（UTC+9）2026-07-10 12:00 == UTC 2026-07-10 03:00，與觀看者所在時區無關
-  const targetUTC = Date.UTC(2026, 6, 10, 3, 0, 0);
-  const reveal = () => {
-    if (Date.now() >= targetUTC) { card.style.display = ''; return true; }
-    return false;
-  };
-  if (!reveal()) {
-    const timer = setInterval(() => { if (reveal()) clearInterval(timer); }, 30000);
-  }
-})();
 
 // Hero 輪播（靜止畫面：展示 3.5 秒 + 淡入淡出 1.5 秒 = 每張 5 秒循環）
 (() => {
