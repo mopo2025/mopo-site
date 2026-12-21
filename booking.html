@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8" />
@@ -192,6 +193,27 @@ dialog[open]{animation:pop .3s var(--ease)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
+}
+/* Keep long choices and totals inside the available mobile width. */
+@media(max-width:768px){
+  .form-grid,.choices-2,.choices-3,.choices-4,.cart-list{grid-template-columns:minmax(0,1fr)}
+  .field,.form-grid>*,.step,.config-box,.cart-item,.choice-txt{min-width:0;overflow-wrap:anywhere}
+  .field :is(input,select,textarea){min-width:0;max-width:100%}
+  .cart-item-header,.cart-total-bar{flex-wrap:wrap;gap:4px 10px}
+  .cart-price,.sticky-total{overflow-wrap:anywhere}
+  #confirmModal{max-height:95vh;max-height:95dvh;overflow-y:auto}
+  #confirmModal .kv{grid-template-columns:minmax(0,35%) minmax(0,1fr);overflow-wrap:anywhere}
+  #confirmModal .btn{min-width:0;white-space:normal;padding-inline:8px}
+}
+@media(min-width:640px) and (max-width:768px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){
+  .sticky-bar{padding-inline:12px;gap:8px}
+  .sticky-bar .btn{padding-inline:10px;max-width:55%;white-space:normal;line-height:1.3;font-size:.9rem}
+  .sticky-total{font-size:1.05rem}
+  .sticky-total .total-old{display:block}
+  body.has-bar{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  #resortChoices .choice img{width:clamp(80px,26vw,108px)}
+  .stepper .step{padding-inline:2px;gap:3px}
 }
 </style>
 </head>

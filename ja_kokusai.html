@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
@@ -29,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- ✅ 共通 CSS -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261221-mobile">
 <style>
 .resort-booking-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .resort-booking-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #ccd5cf;border-radius:999px;color:#304c43;background:#fff;font-size:14px;text-decoration:none}
@@ -54,13 +55,14 @@
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">スキー場紹介 <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="レッスンサブメニュー">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="ja_teine.html">札幌手稲</a></li>
-          <li role="none"><a role="menuitem" href="ja_onze.html">小樽オーンズ</a></li>
-          <li role="none"><a role="menuitem" href="ja_kokusai.html" aria-current="page">札幌国際</a></li>
-          <li role="none"><a role="menuitem" href="ja_asari.html" aria-current="page">朝里川温泉</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="ja_teine.html">札幌手稲</a></li>
+<li role="none"><a role="menuitem" href="ja_kokusai.html" aria-current="page">札幌国際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="ja_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="ja_asari.html">朝里川</a></li>
+
+</ul>
       </li>
 
       <li class="has-dropdown" role="none">
@@ -103,10 +105,13 @@
 
           <div class="mob-subtitle">スキー場紹介</div>
           
-          <a href="ja_teine.html" role="menuitem">札幌手稲</a>
-          <a href="ja_onze.html" role="menuitem">小樽オーンズ</a>
-          <a href="ja_kokusai.html" role="menuitem" aria-current="page">札幌国際</a>
-          <a href="ja_asari.html" role="menuitem" aria-current="page">朝里川温泉</a>
+          <div class="resort-region">札幌</div>
+<a role="menuitem" href="ja_teine.html">札幌手稲</a>
+<a role="menuitem" href="ja_kokusai.html" aria-current="page">札幌国際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="ja_onze.html">ONZE</a>
+<a role="menuitem" href="ja_asari.html">朝里川</a>
+
 
           <div class="mob-subtitle">特集記事</div>
           <a href="ja_safe.html" role="menuitem">ブログ記事</a>
@@ -233,7 +238,7 @@
   <section class="s-hero" aria-label="国際ヒーロー画像">
     <div class="s-hero-inner">
       <div>
-        <div class="s-eyebrow">Sapporo</div>
+        <div class="s-eyebrow">KOKUSAI · SAPPORO · HOKKAIDO</div>
         <h1>札幌国際スキー場</h1>
         <p class="s-sub">札幌から約1時間。上質な雪と温泉を楽しむ一日へ。</p>
         <p>札幌中心部から車で約60分。定山渓の山々に広がる札幌国際スキー場は、豊富な積雪とロングシーズンが魅力です。初めての方が安心して滑れるワイドなコースから、パウダースノーを楽しめる非圧雪エリアまで、レベルに合わせた一日を過ごせます。滑走後に定山渓温泉へ立ち寄れるのも、このエリアならではの楽しみです。</p>
@@ -432,7 +437,7 @@
 </main>
 
 <!-- Footer（原本設定を厳守） -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="サイトマップ">
     <div class="container">
       <div class="cols">
@@ -446,12 +451,14 @@
         <div>
           <h4>スキー場紹介</h4>
           <ul>
-            
-            <li><a href="ja_teine.html">札幌手稲</a></li>
-            <li><a href="ja_onze.html">小樽オーンズ</a></li>
-            <li><a href="ja_kokusai.html" aria-current="page">札幌国際</a></li>
-            <li><a href="ja_asari.html" aria-current="page">朝里川温泉</a></li>
-          </ul>
+
+<li><a href="ja_teine.html">札幌手稲</a></li>
+<li><a href="ja_kokusai.html" aria-current="page">札幌国際</a></li>
+
+<li><a href="ja_onze.html">ONZE</a></li>
+<li><a href="ja_asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>特集記事</h4>

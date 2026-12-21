@@ -1,6 +1,8 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="en">
 <head>
+<link rel="stylesheet" href="common.css?v=20261221-mobile">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Company Information (Act on Specified Commercial Transactions)｜MOPO Ski School</title>
@@ -276,13 +278,14 @@ a{color:inherit; text-decoration:none}
   <li class="has-dropdown" role="none">
     <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">Ski Resorts <span class="caret">▾</span></a>
     <ul class="submenu" role="menu" aria-label="Lessons submenu">
-      <li role="none"></li>
-      <li class="group-title">Ski Areas</li>
-      <li role="none"><a role="menuitem" href="en_teine.html">Sapporo Teine</a></li>
-      <li role="none"><a role="menuitem" href="en_onze.html">Otaru Onze</a></li>
-      <li role="none"><a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a></li>
-      <li role="none"><a role="menuitem" href="en_asari.html">Asarigawa Onsen</a></li>
-    </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">Sapporo</span></li>
+<li role="none"><a role="menuitem" href="en_teine.html">Sapporo Teine</a></li>
+<li role="none"><a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">Otaru</span></li>
+<li role="none"><a role="menuitem" href="en_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="en_asari.html">Asari</a></li>
+
+</ul>
   </li>
 
   <li class="has-dropdown" role="none">
@@ -328,10 +331,13 @@ a{color:inherit; text-decoration:none}
   <div class="mob-subtitle">Ski Resorts</div>
   
   <div class="mob-subtitle">Ski Areas</div>
-  <a href="en_teine.html" role="menuitem">Sapporo Teine</a>
-  <a href="en_onze.html" role="menuitem">Otaru Onze</a>
-  <a href="en_kokusai.html" role="menuitem">Sapporo Kokusai</a>
-  <a href="en_asari.html" role="menuitem">Asarigawa Onsen</a>
+  <div class="resort-region">Sapporo</div>
+<a role="menuitem" href="en_teine.html">Sapporo Teine</a>
+<a role="menuitem" href="en_kokusai.html">Sapporo Kokusai</a>
+<div class="resort-region">Otaru</div>
+<a role="menuitem" href="en_onze.html">ONZE</a>
+<a role="menuitem" href="en_asari.html">Asari</a>
+
 
   <div class="mob-subtitle">Features</div>
   <a href="en_safe.html" role="menuitem">Columns</a>
@@ -466,10 +472,10 @@ a{color:inherit; text-decoration:none}
 </main>
 
 <!-- Footer / Sitemap（與 FAQ 完全相同，改為英語） -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="Sitemap">
     <div class="container">
-      <div class="cols" style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+      <div class="cols cols--wide-gap">
         <div>
           <h4>News</h4>
           <ul>
@@ -480,12 +486,14 @@ a{color:inherit; text-decoration:none}
         <div>
           <h4>Ski Resorts</h4>
           <ul>
-            
-            <li><a href="en_teine.html">Sapporo Teine</a></li>
-            <li><a href="en_onze.html">Otaru Onze</a></li>
-            <li><a href="en_kokusai.html">Sapporo Kokusai</a></li>
-            <li><a href="en_asari.html">Asarigawa Onsen</a></li>
-          </ul>
+
+<li><a href="en_teine.html">Sapporo Teine</a></li>
+<li><a href="en_kokusai.html">Sapporo Kokusai</a></li>
+
+<li><a href="en_onze.html">ONZE</a></li>
+<li><a href="en_asari.html">Asari</a></li>
+
+</ul>
         </div>
         <div>
           <h4>Features</h4>
@@ -531,7 +539,7 @@ setTopbar(); window.addEventListener('scroll', setTopbar, {passive:true});
 (function(){
   const btn=document.getElementById('mobLangBtn'), panel=document.getElementById('mobLangPanel');
   if(!btn||!panel) return;
-  btn.addEventListener('click', (e)=>{ e.stopPropagation(); panel.classList.toggle('show'); });
+  btn.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('mobNavPanel')?.classList.remove('show'); panel.classList.toggle('show'); });
   panel.addEventListener('click', (e)=>{
     const b=e.target.closest('button[data-lang]'); if(!b) return;
     changeLang(b.dataset.lang);
@@ -543,7 +551,7 @@ setTopbar(); window.addEventListener('scroll', setTopbar, {passive:true});
 (function(){
   const btn=document.getElementById('mobNavBtn'), panel=document.getElementById('mobNavPanel');
   if(!btn||!panel) return;
-  btn.addEventListener('click', (e)=>{ e.stopPropagation(); panel.classList.toggle('show'); });
+  btn.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('mobLangPanel')?.classList.remove('show'); panel.classList.toggle('show'); });
   panel.addEventListener('click', (e)=>{ const link=e.target.closest('a'); if(link){ panel.classList.remove('show'); }});
   document.addEventListener('click', ()=> panel.classList.remove('show'));
 })();

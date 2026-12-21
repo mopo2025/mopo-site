@@ -1,3 +1,4 @@
+/* Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. */
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
 
 /* 日文頁面共通字體：保留各頁 h1 與品牌標誌原有字體 */
@@ -147,22 +148,6 @@ html, body { overflow-x: hidden; }
 .fab{position:fixed; right:16px; bottom:16px; z-index:320}
 .fab button{width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.86); border:1px solid rgba(0,0,0,.08); box-shadow:0 8px 20px rgba(0,0,0,.12), inset 0 0 0 1px rgba(255,255,255,.4); backdrop-filter:blur(6px); display:inline-flex; align-items:center; justify-content:center; cursor:pointer}
 
-/* 手機：只顯示語言按鈕 */
-@media (max-width:760px){
-  .menu{display:none}
-  .mobtools{display:flex}
-  .lang{display:none}
-  .mobdrop{ position: relative; }
-  .mobpanel{
-    left: auto;
-    right: 0;
-    width: min(92vw, 320px);
-    max-width: 92vw;
-    transform-origin: top right;
-  }
-  .mobpanel a, .mobpanel button{ white-space: nowrap; }
-}
-
 /* ===== 繁中版統一（只作用於 html[lang="zh-Hant"]，日英版維持原樣） ===== */
 html[lang="zh-Hant"] .topbar{ -webkit-backdrop-filter:saturate(1.28) blur(18px); }
 html[lang="zh-Hant"] .menu>li>a{ font-weight:700; }
@@ -184,3 +169,96 @@ html[lang="zh-Hant"] .footer .container{
   margin:0 auto;
 }
 html[lang="zh-Hant"] .footer .container{ padding:0 22px; }
+
+
+/* Shared Sapporo / Otaru navigation, with no additional submenu level. */
+.resort-region{display:block;color:#356452;font:700 13px/1.5 "Noto Sans TC",sans-serif;letter-spacing:.02em;padding:10px 16px 4px;pointer-events:none}
+.submenu .resort-region-item{list-style:none;margin:0;padding:0}
+.submenu .resort-region-item:not(:first-child){margin-top:8px}
+.topbar .submenu:has(.resort-region){max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.topbar .submenu:has(.resort-region) a{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.topbar #mobNavPanel .resort-region{padding:12px 14px 4px}
+.topbar #mobNavPanel:has(.resort-region){max-height:calc(100svh - 84px);overflow-y:auto;overscroll-behavior:contain}
+.topbar #mobNavPanel:has(.resort-region) a{min-height:44px;box-sizing:border-box;font-size:16px;display:flex;align-items:center}
+.sitemap .resort-region{padding:12px 0 4px;font-size:13px;color:#132f26}
+.sitemap .resort-region-item{list-style:none}
+
+/* Region labels sit above a light, inset hairline, followed by resort links. */
+.topbar #mobNavPanel .resort-region~.resort-region{margin-top:8px;padding-top:14px}
+.sitemap .resort-region-item:not(:first-child){margin-top:8px}
+
+.resort-region::after{content:"";display:block;height:1px;background:rgba(53,100,82,.16);margin-top:8px;transform:scaleY(.5);transform-origin:center}
+
+
+/* Compact footer: one resort list, preserving the grouped header menus. */
+.footer.footer--compact .sitemap{padding:24px 0}
+.footer.footer--compact .sitemap .cols{gap:16px}
+.footer.footer--compact .sitemap h4{margin-bottom:6px}
+.footer.footer--compact .sitemap ul{gap:3px}
+.footer.footer--compact .copyright{margin-top:12px;padding-top:10px}
+
+/* Shared resort hero title size, consistent across resorts. */
+body main :is(.s-hero,.asari-hero) h1{font-size:clamp(48px,5vw,66px);line-height:1.2}
+@media(max-width:640px){
+  body main :is(.s-hero,.asari-hero) h1{font-size:clamp(32px,10vw,46px);text-wrap:balance}
+}
+
+@media (min-width:761px){
+  .footer.footer--compact .sitemap .cols--wide-gap{grid-template-columns:repeat(4,1fr);gap:24px}
+}
+
+/* Both popovers anchor to the right edge of the toolbar, including the language picker. */
+@media (max-width:1024px){
+  #topbar .nav{padding-inline:12px;gap:8px}
+  #topbar .nav>.menu,#topbar .nav>.lang{display:none}
+  #topbar .brand{padding-left:0;min-width:0}
+  #topbar .mobtools{position:relative;display:flex;flex:none;gap:8px}
+  #topbar .mobtools .mobdrop{position:static}
+  #topbar .mobtools .mobpanel{
+    left:auto;right:0;min-width:0;width:min(320px,calc(100vw - 24px));max-width:none;
+    max-height:calc(100vh - 84px);
+    max-height:calc(100dvh - 84px - env(safe-area-inset-bottom,0px));
+    overflow-y:auto;overscroll-behavior:contain;transform-origin:top right;
+  }
+  #topbar .mobtools #mobLangPanel{width:min(212px,calc(100vw - 24px))}
+  #topbar .mobpanel:not(.show){visibility:hidden}
+  #topbar .mobpanel :is(a,button){min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  #topbar.hide:has(.mobpanel.show){transform:none}
+}
+@media (max-width:760px){
+  .footer.footer--compact .sitemap .cols{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;
+  }
+  .footer .sitemap .cols a{display:block;padding-block:4px;overflow-wrap:anywhere}
+  .footer .copyright,.faqgrid,.faq-layout,.article,.s-layout,.asari-layout{overflow-wrap:anywhere}
+  .faq-layout .faqgrid,.s-layout>*,.asari-layout>*{min-width:0}
+  .article .offer-card .desc{min-width:min(100%,220px)}
+  .article .offer-card .amount{flex-wrap:wrap}
+  .hero .hero__wrap{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+  .hero .hero__wrap .cta{display:flex;flex-wrap:wrap}
+  .hero .hero__wrap .cta .btn{display:inline-flex;align-items:center;justify-content:center}
+  #pricing .pricelist{grid-template-columns:minmax(0,1fr)}
+  #pricing .pricecard,#pricing .pricecard summary>*{min-width:0}
+  #pricing .fromrow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+  #pricing .price-tag-group:only-child{grid-column:1/-1}
+  #pricing .pt-price,#pricing .table .price{white-space:nowrap}
+  #pricing .summary-btns .btn-sm{display:flex;align-items:center;justify-content:center;min-width:0;padding-inline:8px;line-height:1.4;min-height:46px}
+  #pricing .local-tabs .tab-btn{flex:1 1 auto;min-width:0;max-width:100%;white-space:normal;min-height:44px;line-height:1.5}
+  #pricing .table{display:block}
+  #pricing .table tr{grid-template-columns:minmax(0,1fr) auto}
+  #pricing .table .people{width:auto;min-width:0}
+  #pricing .table td:empty{display:none}
+  #contact .contact-primary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contact .contact-primary .contact-btn{min-width:0}
+  #contact .contact-email a{overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  #topbar .brand .logo{font-size:clamp(15px,4.6vw,18px);letter-spacing:.035em}
+  #topbar .mobLangBtn{padding-inline:8px}
+  .hero .hero__wrap .cta .btn{font-size:14px;padding-inline:10px}
+  #pricing .pricecard summary{padding:16px}
+  #pricing .pricecard .pt-price{font-size:clamp(17px,5vw,20px)}
+  #pricing .summary-btns .btn-sm{font-size:14px}
+  #pricing #asari .summary-btns:lang(en) .btn-sm:first-child{flex-grow:1.35}
+  #contact .contact-primary .contact-btn{padding-inline:6px;gap:6px;font-size:14px}
+}

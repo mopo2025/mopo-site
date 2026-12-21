@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -29,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- ✅ Shared CSS -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261221-mobile">
 <style>
 .resort-booking-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .resort-booking-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #ccd5cf;border-radius:999px;color:#304c43;background:#fff;font-size:14px;text-decoration:none}
@@ -54,13 +55,14 @@
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">Ski Resorts <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="Lessons submenu">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="en_teine.html">Sapporo Teine</a></li>
-          <li role="none"><a role="menuitem" href="en_onze.html">Otaru Onze</a></li>
-          <li role="none"><a role="menuitem" href="en_kokusai.html" aria-current="page">Sapporo Kokusai</a></li>
-          <li role="none"><a role="menuitem" href="en_asari.html" aria-current="page">Asarigawa Onsen</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">Sapporo</span></li>
+<li role="none"><a role="menuitem" href="en_teine.html">Sapporo Teine</a></li>
+<li role="none"><a role="menuitem" href="en_kokusai.html" aria-current="page">Sapporo Kokusai</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">Otaru</span></li>
+<li role="none"><a role="menuitem" href="en_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="en_asari.html">Asari</a></li>
+
+</ul>
       </li>
 
       <li class="has-dropdown" role="none">
@@ -105,10 +107,13 @@
 
           <div class="mob-subtitle">Ski Resorts</div>
           
-          <a href="en_teine.html" role="menuitem">Sapporo Teine</a>
-          <a href="en_onze.html" role="menuitem">Otaru Onze</a>
-          <a href="en_kokusai.html" role="menuitem" aria-current="page">Sapporo Kokusai</a>
-          <a href="en_asari.html" role="menuitem" aria-current="page">Asarigawa Onsen</a>
+          <div class="resort-region">Sapporo</div>
+<a role="menuitem" href="en_teine.html">Sapporo Teine</a>
+<a role="menuitem" href="en_kokusai.html" aria-current="page">Sapporo Kokusai</a>
+<div class="resort-region">Otaru</div>
+<a role="menuitem" href="en_onze.html">ONZE</a>
+<a role="menuitem" href="en_asari.html">Asari</a>
+
 
           <div class="mob-subtitle">Features</div>
           <a href="en_safe.html" role="menuitem">Columns</a>
@@ -199,7 +204,7 @@
   <section class="s-hero" aria-label="Kokusai hero image">
     <div class="s-hero-inner">
       <div>
-        <div class="s-eyebrow">Sapporo</div>
+        <div class="s-eyebrow">KOKUSAI · SAPPORO · HOKKAIDO</div>
         <h1>Sapporo Kokusai</h1>
         <p class="s-sub">Big Hokkaido snow, an easy day trip from Sapporo.</p>
         <p>Less than an hour from central Sapporo, the city gives way to deep snow and forested mountain runs. Sapporo Kokusai is known for reliable powder, generous pistes and a long season, with terrain for first turns as well as confident skiers and snowboarders. Add a post-ski soak at nearby Jozankei Onsen and it becomes a complete winter day out—without changing your Sapporo base.</p>
@@ -400,7 +405,7 @@
 </main>
 
 <!-- Footer (translations follow the provided glossary) -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="Sitemap">
     <div class="container">
       <div class="cols">
@@ -414,12 +419,14 @@
         <div>
           <h4>Ski Resorts</h4>
           <ul>
-            
-            <li><a href="en_teine.html">Sapporo Teine</a></li>
-            <li><a href="en_onze.html">Otaru Onze</a></li>
-            <li><a href="en_kokusai.html" aria-current="page">Sapporo Kokusai</a></li>
-            <li><a href="en_asari.html" aria-current="page">Asarigawa Onsen</a></li>
-          </ul>
+
+<li><a href="en_teine.html">Sapporo Teine</a></li>
+<li><a href="en_kokusai.html" aria-current="page">Sapporo Kokusai</a></li>
+
+<li><a href="en_onze.html">ONZE</a></li>
+<li><a href="en_asari.html">Asari</a></li>
+
+</ul>
         </div>
         <div>
           <h4>Features</h4>

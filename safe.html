@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="zh-Hant">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -37,7 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 
 <!-- ✅ 共用樣式 -->
-<link rel="stylesheet" href="common.css?v=20260718b">
+<link rel="stylesheet" href="common.css?v=20261221-mobile">
 
 <!-- 本頁樣式（PC：圖片2/3，所有文字同寬且不溢出；手機不變；選單/底部不改） -->
 <style>
@@ -91,13 +92,14 @@
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">滑雪場介紹 <span class="caret">▾</span></a>
         <ul class="submenu" role="menu" aria-label="滑雪課程子選單">
-          <li role="none"></li>
-          
-          <li role="none"><a role="menuitem" href="teine.html">札幌手稻</a></li>
-          <li role="none"><a role="menuitem" href="onze.html">小樽ONZE</a></li>
-          <li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
-          <li role="none"><a role="menuitem" href="asari.html">朝里川溫泉</a></li>
-        </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="teine.html">札幌手稻</a></li>
+<li role="none"><a role="menuitem" href="kokusai.html">札幌國際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="asari.html">朝里川</a></li>
+
+</ul>
       </li>
       <li class="has-dropdown" role="none">
         <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">主題文章 <span class="caret">▾</span></a>
@@ -135,10 +137,13 @@
           <a href="news.html" role="menuitem">最新消息</a>
           <a href="mopo.html" role="menuitem">關於 MOPO</a>
           <div class="mob-subtitle">滑雪場介紹</div>
-          <a href="teine.html" role="menuitem">札幌手稻</a>
-          <a href="onze.html" role="menuitem">小樽ONZE</a>
-          <a href="kokusai.html" role="menuitem">札幌國際</a>
-          <a href="asari.html" role="menuitem">朝里川溫泉</a>
+          <div class="resort-region">札幌</div>
+<a role="menuitem" href="teine.html">札幌手稻</a>
+<a role="menuitem" href="kokusai.html">札幌國際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="onze.html">ONZE</a>
+<a role="menuitem" href="asari.html">朝里川</a>
+
           <div class="mob-subtitle">主題文章</div>
           <a href="safe.html" role="menuitem">專欄文章</a>
           <a href="trip.html" role="menuitem">觀光主題</a>
@@ -238,7 +243,7 @@
 
 
 <!-- ===== Footer（與主頁一致） ===== -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="網站地圖">
     <div class="container">
       <div class="cols">
@@ -252,12 +257,14 @@
         <div>
           <h4>滑雪場介紹</h4>
           <ul>
-            
-            <li><a href="teine.html">札幌手稻</a></li>
-            <li><a href="onze.html">小樽ONZE</a></li>
-            <li><a href="kokusai.html">札幌國際</a></li>
-            <li><a href="asari.html">朝里川溫泉</a></li>
-          </ul>
+
+<li><a href="teine.html">札幌手稻</a></li>
+<li><a href="kokusai.html">札幌國際</a></li>
+
+<li><a href="onze.html">ONZE</a></li>
+<li><a href="asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>主題文章</h4>

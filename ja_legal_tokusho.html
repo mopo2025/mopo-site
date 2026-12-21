@@ -1,6 +1,8 @@
 <!doctype html>
+<!-- Designed by MOPO. Please retain this attribution when copying, redistributing, or modifying this code. -->
 <html lang="ja">
 <head>
+<link rel="stylesheet" href="common.css?v=20261221-mobile">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公司資訊（特定商取引法表示）｜MOPO Ski School</title>
@@ -282,13 +284,14 @@ html[lang="ja"] .sitemap h4{font-weight:700!important}html[lang="ja"] .sitemap a
   <li class="has-dropdown" role="none">
     <a role="menuitem" href="#" aria-haspopup="true" aria-expanded="false">スキー場紹介 <span class="caret">▾</span></a>
     <ul class="submenu" role="menu" aria-label="レッスンのサブメニュー">
-      <li role="none"></li>
-      
-      <li role="none"><a role="menuitem" href="ja_teine.html">札幌手稲</a></li>
-      <li role="none"><a role="menuitem" href="ja_onze.html">小樽オーンズ</a></li>
-      <li role="none"><a role="menuitem" href="ja_kokusai.html">札幌国際</a></li>
-      <li role="none"><a role="menuitem" href="ja_asari.html">朝里川温泉</a></li>
-    </ul>
+<li class="resort-region-item" role="none"><span class="resort-region">札幌</span></li>
+<li role="none"><a role="menuitem" href="ja_teine.html">札幌手稲</a></li>
+<li role="none"><a role="menuitem" href="ja_kokusai.html">札幌国際</a></li>
+<li class="resort-region-item" role="none"><span class="resort-region">小樽</span></li>
+<li role="none"><a role="menuitem" href="ja_onze.html">ONZE</a></li>
+<li role="none"><a role="menuitem" href="ja_asari.html">朝里川</a></li>
+
+</ul>
   </li>
 
   <li class="has-dropdown" role="none">
@@ -332,10 +335,13 @@ html[lang="ja"] .sitemap h4{font-weight:700!important}html[lang="ja"] .sitemap a
   <a href="ja_mopo.html" role="menuitem">MOPO について</a>
 
   <div class="mob-subtitle">スキー場紹介</div>
-  <a href="ja_teine.html" role="menuitem">札幌手稲</a>
-  <a href="ja_onze.html" role="menuitem">小樽オーンズ</a>
-  <a href="ja_kokusai.html" role="menuitem">札幌国際</a>
-  <a href="ja_asari.html" role="menuitem">朝里川温泉</a>
+  <div class="resort-region">札幌</div>
+<a role="menuitem" href="ja_teine.html">札幌手稲</a>
+<a role="menuitem" href="ja_kokusai.html">札幌国際</a>
+<div class="resort-region">小樽</div>
+<a role="menuitem" href="ja_onze.html">ONZE</a>
+<a role="menuitem" href="ja_asari.html">朝里川</a>
+
 
   <div class="mob-subtitle">特集記事</div>
   <a href="ja_safe.html" role="menuitem">ブログ記事</a>
@@ -470,10 +476,10 @@ html[lang="ja"] .sitemap h4{font-weight:700!important}html[lang="ja"] .sitemap a
 </main>
 
 <!-- Footer / Sitemap（與 FAQ 完全相同，改為日文） -->
-<footer class="footer" role="contentinfo">
+<footer class="footer footer--compact" role="contentinfo">
   <section class="sitemap" aria-label="サイトマップ">
     <div class="container">
-      <div class="cols" style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+      <div class="cols cols--wide-gap">
         <div>
           <h4>最新情報</h4>
           <ul>
@@ -484,12 +490,14 @@ html[lang="ja"] .sitemap h4{font-weight:700!important}html[lang="ja"] .sitemap a
         <div>
           <h4>スキー場紹介</h4>
           <ul>
-            
-            <li><a href="ja_teine.html">札幌手稲</a></li>
-            <li><a href="ja_onze.html">小樽オーンズ</a></li>
-            <li><a href="ja_kokusai.html">札幌国際</a></li>
-            <li><a href="ja_asari.html">朝里川温泉</a></li>
-          </ul>
+
+<li><a href="ja_teine.html">札幌手稲</a></li>
+<li><a href="ja_kokusai.html">札幌国際</a></li>
+
+<li><a href="ja_onze.html">ONZE</a></li>
+<li><a href="ja_asari.html">朝里川</a></li>
+
+</ul>
         </div>
         <div>
           <h4>特集記事</h4>
@@ -535,7 +543,7 @@ setTopbar(); window.addEventListener('scroll', setTopbar, {passive:true});
 (function(){
   const btn=document.getElementById('mobLangBtn'), panel=document.getElementById('mobLangPanel');
   if(!btn||!panel) return;
-  btn.addEventListener('click', (e)=>{ e.stopPropagation(); panel.classList.toggle('show'); });
+  btn.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('mobNavPanel')?.classList.remove('show'); panel.classList.toggle('show'); });
   panel.addEventListener('click', (e)=>{
     const b=e.target.closest('button[data-lang]'); if(!b) return;
     changeLang(b.dataset.lang);
@@ -547,7 +555,7 @@ setTopbar(); window.addEventListener('scroll', setTopbar, {passive:true});
 (function(){
   const btn=document.getElementById('mobNavBtn'), panel=document.getElementById('mobNavPanel');
   if(!btn||!panel) return;
-  btn.addEventListener('click', (e)=>{ e.stopPropagation(); panel.classList.toggle('show'); });
+  btn.addEventListener('click', (e)=>{ e.stopPropagation(); document.getElementById('mobLangPanel')?.classList.remove('show'); panel.classList.toggle('show'); });
   panel.addEventListener('click', (e)=>{ const link=e.target.closest('a'); if(link){ panel.classList.remove('show'); }});
   document.addEventListener('click', ()=> panel.classList.remove('show'));
 })();
