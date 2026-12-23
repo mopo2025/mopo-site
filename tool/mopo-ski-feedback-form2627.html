@@ -52,84 +52,59 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
-    /* Tactile option pill */
-    .option-pill {
-      transition: transform 0.18s var(--spring), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-    }
-
-    .option-pill:active {
-      transform: scale(0.96);
-    }
-
-    .option-pill[aria-pressed="true"] {
-      background-color: #111318;
-      color: #ffffff;
-      border-color: #111318;
-      box-shadow: 0 10px 22px -10px rgba(17, 19, 24, 0.48);
-    }
-
-    /* Consent choice card */
-    .consent-card {
-      transition: transform 0.2s var(--spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .consent-card:active {
-      transform: scale(0.985);
-    }
-
-    .consent-card[aria-pressed="true"] {
-      border-color: #111318;
-      background-color: #111318;
-      color: #ffffff;
-      box-shadow: 0 16px 32px -14px rgba(17, 19, 24, 0.42);
-    }
-
-    .consent-card[aria-pressed="true"] .consent-sub {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .consent-card[aria-pressed="true"] .consent-icon-wrap {
-      background-color: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-
-    /* Tactile rating buttons */
+    /* Tactile option pill — iOS touch-safe (zero sticky hover white-on-white) */
+    .option-pill,
+    .consent-card,
     .rate-chip {
-      transition: transform 0.16s var(--spring), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: transform 0.16s var(--spring), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    .rate-chip:active {
-      transform: scale(0.92);
+    .option-pill:active { transform: scale(0.97); }
+    .consent-card:active { transform: scale(0.985); }
+    .rate-chip:active { transform: scale(0.93); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .option-pill[aria-pressed="false"]:hover,
+      .consent-card[aria-pressed="false"]:hover,
+      .rate-chip:not(.active):hover {
+        border-color: #94a3b8;
+        background-color: #f8fafc;
+      }
     }
 
-    .rate-chip.active {
-      background-color: #111318;
-      border-color: #111318;
-      color: #ffffff;
-      box-shadow: 0 8px 18px -8px rgba(17, 19, 24, 0.45);
+    /* Smooth 2-phase native-style step transitions */
+    #step-card {
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
 
-    .rate-chip.active svg {
-      fill: #fbbf24;
-      color: #fbbf24;
+    .step-exit-next {
+      opacity: 0;
+      transform: translateX(-16px) scale(0.99);
     }
 
-    /* Step transitions */
+    .step-exit-prev {
+      opacity: 0;
+      transform: translateX(16px) scale(0.99);
+    }
+
     .step-enter-next {
-      animation: slideInNext 0.34s var(--spring) forwards;
+      animation: slideInNext 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .step-enter-prev {
-      animation: slideInPrev 0.34s var(--spring) forwards;
+      animation: slideInPrev 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes slideInNext {
-      from { opacity: 0; transform: translateX(22px) scale(0.99); }
+      from { opacity: 0; transform: translateX(18px) scale(0.99); }
       to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
     @keyframes slideInPrev {
-      from { opacity: 0; transform: translateX(-22px) scale(0.99); }
+      from { opacity: 0; transform: translateX(-18px) scale(0.99); }
       to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
@@ -1069,8 +1044,24 @@
 
     const TOTAL_STEPS = 7;
 
+    function detectInitialLanguage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const forced = (params.get("lang") || "").toLowerCase();
+        if (forced === "zh" || forced === "en" || forced === "ja") return forced;
+      } catch (e) {}
+      const rawLang = (
+        (Array.isArray(navigator.languages) && navigator.languages[0]) ||
+        navigator.language ||
+        "en"
+      ).toLowerCase();
+      if (rawLang.startsWith("zh")) return "zh";
+      if (rawLang.startsWith("ja")) return "ja";
+      return "en";
+    }
+
     const state = {
-      lang: "zh",
+      lang: detectInitialLanguage(),
       step: 0, // 0 = welcome, 1..7 = steps, 8 = success
       dir: "next",
       useDemoAi: false,
@@ -1224,11 +1215,31 @@
     }
 
     // ==================== NAVIGATION & RENDERING ====================
+    let stepTransitioning = false;
     function goToStep(nextStep, dir = "next") {
-      state.dir = dir;
-      state.step = nextStep;
-      renderApp();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (stepTransitioning) return;
+      const inStepsNow = state.step >= 1 && state.step <= TOTAL_STEPS;
+      const inStepsNext = nextStep >= 1 && nextStep <= TOTAL_STEPS;
+      const card = document.getElementById("step-card");
+
+      if (inStepsNow && inStepsNext && card) {
+        stepTransitioning = true;
+        card.classList.remove("step-enter-next", "step-enter-prev", "step-exit-next", "step-exit-prev");
+        card.classList.add(dir === "next" ? "step-exit-next" : "step-exit-prev");
+        setTimeout(() => {
+          state.dir = dir;
+          state.step = nextStep;
+          card.classList.remove("step-exit-next", "step-exit-prev");
+          renderApp(true);
+          window.scrollTo({ top: 0, behavior: "instant" });
+          stepTransitioning = false;
+        }, 170);
+      } else {
+        state.dir = dir;
+        state.step = nextStep;
+        renderApp(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function validateStep(stepNum) {
@@ -1285,9 +1296,13 @@
       const cur = state.values[fieldKey];
       return options.map((o) => {
         const isLong = String(o.label || "").length > 14;
+        const active = cur === o.value;
+        const colorCls = active
+          ? "bg-[#111318] text-white border-[#111318] shadow-sm"
+          : "bg-white text-slate-800 border-slate-200";
         return `
-        <button type="button" data-pill-field="${fieldKey}" data-pill-val="${escapeHtml(o.value)}" aria-pressed="${cur === o.value ? "true" : "false"}"
-          class="option-pill ${isLong ? "col-span-2" : ""} min-h-[44px] px-3 py-2.5 rounded-[10px] border border-slate-200 bg-white text-slate-700 text-[13px] sm:text-sm font-medium text-center leading-snug hover:border-slate-400 hover:bg-slate-50 flex items-center justify-center">
+        <button type="button" data-pill-field="${fieldKey}" data-pill-val="${escapeHtml(o.value)}" aria-pressed="${active ? "true" : "false"}"
+          class="option-pill ${isLong ? "col-span-2" : ""} min-h-[44px] px-3 py-2.5 rounded-[10px] border ${colorCls} text-[13px] sm:text-sm font-medium text-center leading-snug flex items-center justify-center">
           ${escapeHtml(o.label)}
         </button>
       `;
@@ -1297,13 +1312,19 @@
     function buildRatingBlockHtml(fieldKey, title, desc) {
       const t = I18N[state.lang];
       const val = state.values[fieldKey] || 0;
-      const buttons = [1, 2, 3, 4, 5].map((n) => `
+      const buttons = [1, 2, 3, 4, 5].map((n) => {
+        const active = n <= val;
+        const cls = active
+          ? "active bg-[#111318] border-[#111318] text-white shadow-sm"
+          : "bg-white border-slate-200 text-slate-400";
+        return `
         <button type="button" data-rate-field="${fieldKey}" data-rate-val="${n}" aria-label="${n} / 5"
-          class="rate-chip flex-1 min-h-[52px] py-2 rounded-xl border border-slate-200/90 bg-white flex flex-col items-center justify-center gap-0.5 ${n <= val ? "active" : "text-slate-400 hover:border-slate-400"}">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="${n <= val ? "#fbbf24" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          class="rate-chip flex-1 min-h-[52px] py-2 rounded-xl border flex flex-col items-center justify-center gap-0.5 ${cls}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="${active ? "#fbbf24" : "none"}" stroke="${active ? "#fbbf24" : "currentColor"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span class="text-[11px] font-semibold tabular-nums">${n}</span>
         </button>
-      `).join("");
+      `;
+      }).join("");
 
       return `
         <div class="rounded-xl bg-slate-50/80 border border-slate-200/75 p-3.5 sm:p-4 space-y-3">
@@ -1321,15 +1342,17 @@
       `;
     }
 
-    function renderStepCard() {
+    function renderStepCard(animate = false) {
       const card = document.getElementById("step-card");
       const t = I18N[state.lang];
       const s = t.steps[state.step];
       const v = state.values;
 
       card.classList.remove("step-enter-next", "step-enter-prev");
-      void card.offsetWidth;
-      card.classList.add(state.dir === "next" ? "step-enter-next" : "step-enter-prev");
+      if (animate) {
+        void card.offsetWidth;
+        card.classList.add(state.dir === "next" ? "step-enter-next" : "step-enter-prev");
+      }
 
       let bodyHtml = "";
 
@@ -1353,11 +1376,14 @@
       } else if (state.step === 2) {
         const resortCards = t.options.resort.map((o) => {
           const active = v.resort === o.value;
+          const cls = active
+            ? "bg-[#111318] text-white border-[#111318] shadow-md"
+            : "bg-white text-slate-900 border-slate-200";
           return `
             <button type="button" data-resort-val="${escapeHtml(o.value)}" aria-pressed="${active ? "true" : "false"}"
-              class="option-pill text-left px-3.5 py-3.5 min-h-[68px] rounded-xl border border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 flex items-center justify-between gap-1.5">
-              <div>
-                <p class="text-sm font-semibold">${escapeHtml(o.label)}</p>
+              class="option-pill text-left px-3.5 py-3.5 min-h-[68px] rounded-xl border ${cls} flex items-center justify-between gap-1.5">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold leading-snug">${escapeHtml(o.label)}</p>
                 <p class="text-[11px] ${active ? "text-white/70" : "text-slate-400"} mt-0.5">${escapeHtml(o.tag)}</p>
               </div>
               ${active ? `<i data-lucide="check" class="w-4 h-4 text-white shrink-0"></i>` : ""}
@@ -1447,24 +1473,24 @@
         bodyHtml = `
           <div class="space-y-3">
             <button type="button" data-consent="YES" aria-pressed="${v.shareConsent === "YES" ? "true" : "false"}"
-              class="consent-card w-full text-left p-4 rounded-xl border border-slate-200/90 bg-white hover:border-slate-400 flex items-start gap-3.5">
-              <span class="consent-icon-wrap w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 inline-flex items-center justify-center shrink-0 mt-0.5">
+              class="consent-card w-full text-left p-4 rounded-xl border ${v.shareConsent === "YES" ? "bg-[#111318] text-white border-[#111318] shadow-md" : "bg-white text-slate-900 border-slate-200"} flex items-start gap-3.5">
+              <span class="consent-icon-wrap w-9 h-9 rounded-lg ${v.shareConsent === "YES" ? "bg-white/15 text-white" : "bg-emerald-50 text-emerald-600"} inline-flex items-center justify-center shrink-0 mt-0.5">
                 <i data-lucide="heart-handshake" class="w-5 h-5"></i>
               </span>
               <div class="flex-1">
                 <p class="text-sm font-bold">${s.yesTitle}</p>
-                <p class="consent-sub text-xs text-slate-500 mt-1 leading-relaxed">${s.yesSub}</p>
+                <p class="text-xs ${v.shareConsent === "YES" ? "text-white/75" : "text-slate-500"} mt-1 leading-relaxed">${s.yesSub}</p>
               </div>
             </button>
 
             <button type="button" data-consent="NO" aria-pressed="${v.shareConsent === "NO" ? "true" : "false"}"
-              class="consent-card w-full text-left p-4 rounded-xl border border-slate-200/90 bg-white hover:border-slate-400 flex items-start gap-3.5">
-              <span class="consent-icon-wrap w-9 h-9 rounded-lg bg-slate-100 text-slate-600 inline-flex items-center justify-center shrink-0 mt-0.5">
+              class="consent-card w-full text-left p-4 rounded-xl border ${v.shareConsent === "NO" ? "bg-[#111318] text-white border-[#111318] shadow-md" : "bg-white text-slate-900 border-slate-200"} flex items-start gap-3.5">
+              <span class="consent-icon-wrap w-9 h-9 rounded-lg ${v.shareConsent === "NO" ? "bg-white/15 text-white" : "bg-slate-100 text-slate-600"} inline-flex items-center justify-center shrink-0 mt-0.5">
                 <i data-lucide="lock" class="w-5 h-5"></i>
               </span>
               <div class="flex-1">
                 <p class="text-sm font-bold">${s.noTitle}</p>
-                <p class="consent-sub text-xs text-slate-500 mt-1 leading-relaxed">${s.noSub}</p>
+                <p class="text-xs ${v.shareConsent === "NO" ? "text-white/75" : "text-slate-500"} mt-1 leading-relaxed">${s.noSub}</p>
               </div>
             </button>
 
@@ -1557,7 +1583,7 @@
               if (state.step === 2 && state.values.resort === val) {
                 goToStep(3, "next");
               }
-            }, 240);
+            }, 340);
           }
         });
       });
@@ -1698,7 +1724,7 @@
       }
     }
 
-    function renderApp() {
+    function renderApp(animateStep = false) {
       updateHeaderAndStaticText();
       renderProgress();
 
@@ -1713,7 +1739,7 @@
       dock.classList.toggle("hidden", state.step < 1 || state.step > TOTAL_STEPS);
 
       if (state.step >= 1 && state.step <= TOTAL_STEPS) {
-        renderStepCard();
+        renderStepCard(animateStep);
         updateNavButtons();
       } else if (state.step === 8 && state.lastSubmitted) {
         renderSuccessView(state.lastSubmitted);
